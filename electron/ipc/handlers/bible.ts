@@ -33,8 +33,10 @@ export function registerBibleHandlers(context: AppContext): void {
   handleIpc(IPC.bible.search, bibleSearchSchema, (input) => bible.search(input));
 
   handleIpc(IPC.bible.importDataset, null, async (): Promise<BibleImportResult | null> => {
+    // The NVI/NIV are copyrighted by Biblica, so the app never bundles or downloads
+    // them. The operator imports the file they are licensed to use.
     const filePath = await pickFile({
-      title: 'Import Bible translation (JSON)',
+      title: 'Import your licensed Bible translation (JSON) — NVI/NIV are not bundled',
       filters: [{ name: 'Bible dataset (JSON)', extensions: ['json'] }],
     });
     if (!filePath) return null;

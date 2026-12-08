@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { createLogger } from '../../utils/logger';
 import type { DatabaseContext } from '../index';
 import type { BibleService } from '../../services/bible-service';
@@ -14,23 +15,32 @@ import {
 const log = createLogger('seed');
 
 const SAMPLE_FLAG = 'seed.sampleData.completedAt';
-const BIBLE_FLAG = 'seed.bible.translation';
 
 export interface SeedDependencies {
   database: DatabaseContext;
   songs: SongService;
   bible: BibleService;
   themes: ThemeService;
-  /** Absolute path to the bundled KJV dataset (may not exist in a trimmed build). */
-  bundledBiblePath: string;
+  /** Folder with the bundled public-domain Bible datasets (may be missing in a trimmed build). */
+  bundledBibleDirectory: string;
 }
 
 export interface SeedReport {
   songsCreated: number;
   presentationCreated: boolean;
   scheduleCreated: boolean;
-  bibleImported: string | null;
-  bibleError: string | null;
+  bibleImported: string[];
+  bibleErrors: string[];
+}
+
+/** Dataset files shipped with the app, for example `kjv.json` or `rvr.json`. */
+function bundledBibleFiles(directory: string): string[] {
+  if (!fs.existsSync(directory)) return [];
+  return fs
+    .readdirSync(directory)
+    .filter((name) => name.toLowerCase().endsWith('.json'))
+    .sort()
+    .map((name) => path.join(directory, name));
 }
 
 /**
@@ -45,8 +55,8 @@ export function runSeeders(deps: SeedDependencies): SeedReport {
     songsCreated: 0,
     presentationCreated: false,
     scheduleCreated: false,
-    bibleImported: null,
-    bibleError: null,
+    bibleImported: [],
+    bibleErrors: [],
   };
 
   try {
@@ -55,21 +65,37 @@ export function runSeeders(deps: SeedDependencies): SeedReport {
     log.error('Could not install built-in themes', error);
   }
 
-  // 1. Bundled scripture (first launch only).
-  const bibleDone = deps.database.settings.get<string>(BIBLE_FLAG);
-  if (!bibleDone) {
-    if (fs.existsSync(deps.bundledBiblePath)) {
-      try {
-        const result = deps.bible.importFromFile(deps.bundledBiblePath);
-        report.bibleImported = result.translation;
-        deps.database.settings.set(BIBLE_FLAG, result.translation);
-        log.info(`Installed bundled Bible: ${result.translation} (${result.verses} verses)`);
-      } catch (error) {
-        report.bibleError = error instanceof Error ? error.message : String(error);
-        log.error('Bundled Bible dataset could not be installed', error);
+  // 1. Bundled scripture. Every dataset that is not in the database yet is imported, so
+  //    a new translation added to a release reaches existing installations too.
+  const files = bundledBibleFiles(deps.bundledBibleDirectory);
+  if (files.length === 0) {
+    log.warn(`No bundled Bible datasets found in ${deps.bundledBibleDirectory}`);
+  } else {
+    try {
+      // A translation with no verses is left over from an earlier failed import, so it
+      // is imported again instead of being skipped.
+      const installed = new Set(
+        deps.bible
+          .translations()
+          .filter((entry) => entry.verseCount > 0)
+          .map((entry) => entry.id),
+      );
+      for (const file of files) {
+        const code = path.basename(file, path.extname(file)).toUpperCase();
+        if (installed.has(code)) continue;
+        try {
+          const result = deps.bible.importFromFile(file);
+          installed.add(result.translation);
+          report.bibleImported.push(result.translation);
+          log.info(`Installed bundled Bible: ${result.translation} (${result.verses} verses)`);
+        } catch (error) {
+          report.bibleErrors.push(error instanceof Error ? error.message : String(error));
+          log.error(`Bundled Bible dataset ${path.basename(file)} could not be installed`, error);
+        }
       }
-    } else {
-      log.warn(`No bundled Bible dataset found at ${deps.bundledBiblePath}`);
+    } catch (error) {
+      report.bibleErrors.push(error instanceof Error ? error.message : String(error));
+      log.error('Bundled Bible datasets could not be listed', error);
     }
   }
 

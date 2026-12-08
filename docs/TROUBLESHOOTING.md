@@ -40,10 +40,18 @@ The app is the only writer. This normally means:
 
 ## Scripture search finds nothing
 
-- Confirm the translation is installed: **Bible → Translations**. The KJV ships with the app
-  and is imported on first launch; if the import failed (for example a trimmed build without
+- Confirm the translation is installed: **Bible → Translations**. The KJV and RVR ship with the app
+  and are imported on first launch; if the import failed (for example a trimmed build without
   `public/sample-data/bible/kjv.json`), the log shows why. Import a JSON dataset from the same
   screen to recover.
+
+## The NVI or NIV is not in the translation list
+
+The NVI and NIV are copyrighted by Biblica, so the app does not include them and cannot
+download them. Import the JSON export of the copy your church is licensed to use
+(**Bible → Import**). See [ATTRIBUTION](ATTRIBUTION.md#importing-a-licensed-nvi-or-niv) for the
+file shape. If the import reports that the file has no translation code, add
+`"translation": "NVI"` to the file or name the file `nvi.json`.
 - References are parsed as `Book chapter:verse` (`John 3:16`, `1 John 4:8`,
   `John 3:16-18`). Book names are case-insensitive but must be spelled out; abbreviations are
   not supported.

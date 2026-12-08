@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { LiveSlide } from '@shared/models';
 import { Button } from '@/components/common/Button';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
+import { PageHeader } from '@/components/common/PageHeader';
 import { SlideStage } from '@/components/common/SlideStage';
 import { api } from '@/services/api';
 import { useThemeStore } from './store/theme-store';
@@ -41,51 +42,49 @@ export function ThemesPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] bg-surface-900/60 px-4 py-2.5">
-        <div>
-          <h1 className="text-sm font-semibold">Themes</h1>
-          <p className="text-[11px] text-content-faint">
-            Fonts, colours, outlines, backgrounds and transitions for projected text
-          </p>
-        </div>
-        <div className="ml-auto flex items-center gap-1.5">
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<Plus size={13} />}
-            onClick={() => void store.createTheme()}
-          >
-            New
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<Copy size={13} />}
-            disabled={!selected}
-            onClick={() => selected && void store.duplicate(selected.id)}
-          >
-            Duplicate
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<Star size={13} />}
-            disabled={!selected || selected.isDefault}
-            onClick={() => selected && void store.setDefault(selected.id)}
-          >
-            Set default
-          </Button>
-          <Button
-            size="sm"
-            variant="primary"
-            icon={<Save size={13} />}
-            disabled={readOnly || !store.dirty || store.saving}
-            onClick={() => void store.save()}
-          >
-            {store.saving ? 'Saving…' : 'Save theme'}
-          </Button>
-        </div>
-      </header>
+      <PageHeader
+        title="Themes"
+        subtitle="Fonts, colours, outlines, backgrounds and transitions for projected text"
+        actions={
+          <>
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={<Plus size={13} />}
+              onClick={() => void store.createTheme()}
+            >
+              New
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={<Copy size={13} />}
+              disabled={!selected}
+              onClick={() => selected && void store.duplicate(selected.id)}
+            >
+              Duplicate
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              icon={<Star size={13} />}
+              disabled={!selected || selected.isDefault}
+              onClick={() => selected && void store.setDefault(selected.id)}
+            >
+              Set default
+            </Button>
+            <Button
+              size="sm"
+              variant="primary"
+              icon={<Save size={13} />}
+              disabled={readOnly || !store.dirty || store.saving}
+              onClick={() => void store.save()}
+            >
+              {store.saving ? 'Saving…' : 'Save theme'}
+            </Button>
+          </>
+        }
+      />
 
       <div className="flex min-h-0 flex-1">
         <div className="flex w-60 shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
@@ -101,7 +100,7 @@ export function ThemesPage() {
                   className={clsx(
                     'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm',
                     theme.id === store.selectedId
-                      ? 'bg-surface-750 shadow-[inset_2px_0_0_0_theme(colors.accent.500)]'
+                      ? 'bg-white/[0.06] text-content shadow-[inset_2px_0_0_0_theme(colors.accent.400)]'
                       : 'hover:bg-surface-800',
                   )}
                 >

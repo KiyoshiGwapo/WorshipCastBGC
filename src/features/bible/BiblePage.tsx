@@ -7,7 +7,6 @@ import { formatPassageReference } from '@shared/text';
 import { Button } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
 import { PageHeader } from '@/components/common/PageHeader';
-import { SlideStage } from '@/components/common/SlideStage';
 import { useDefaultTheme } from '@/hooks/useDefaultTheme';
 import { api } from '@/services/api';
 import { errorMessage, toast } from '@/stores/app-store';
@@ -107,7 +106,7 @@ export function BiblePage() {
         <EmptyState
           icon={BookOpen}
           title="No Bible translation installed"
-          description="WorshipCastBGC ships with a public-domain King James Version, but it is installed on first launch. If it was removed, import a KJV or WEB dataset (JSON) to restore offline scripture."
+          description="WorshipCastBGC ships with the King James Version (English) and the Reina-Valera 1909 (Spanish), installed on first launch. If they were removed, import a Bible dataset (JSON) to restore offline scripture."
           action={
             <Button
               variant="primary"
@@ -119,6 +118,12 @@ export function BiblePage() {
             </Button>
           }
         />
+        <p className="mx-auto max-w-lg px-6 pb-8 text-center text-[11px] leading-relaxed text-content-faint">
+          The NVI and NIV are copyrighted by Biblica, so WorshipCastBGC does not include them and
+          has no download for them. The operator must import a licensed NVI/NIV JSON file. Its book
+          names may be in Spanish (Juan, Génesis) or English, and the licence text in the file is
+          stored with the translation.
+        </p>
       </div>
     );
   }
@@ -165,57 +170,41 @@ export function BiblePage() {
         }
       />
 
+      {/* Selection bar: keeps the passage and its actions visible without taking width
+          from the scripture text. The live preview itself lives in the right panel. */}
+      <div className="flex flex-wrap items-center gap-3 border-b border-white/[0.06] bg-surface-900/40 px-4 py-2">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold">{reference || 'No passage selected'}</p>
+          <p className="text-[11px] text-content-faint">
+            {passage
+              ? `${slides.length} slide${slides.length === 1 ? '' : 's'} from this passage`
+              : 'Select a verse to build slides'}
+          </p>
+        </div>
+        <div className="ml-auto flex items-center gap-1.5">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => void addToPresentation()}
+            disabled={!passage}
+          >
+            Add to presentation
+          </Button>
+          <Button
+            size="sm"
+            variant="live"
+            icon={<Radio size={13} />}
+            onClick={() => void goLive()}
+            disabled={!passage}
+          >
+            {live.isLive ? 'Take live' : 'Go Live'}
+          </Button>
+        </div>
+      </div>
+
       <div className="flex min-h-0 flex-1">
         <BibleNavigator />
         {state.searchResult ? <BibleSearchResults /> : <BibleReader />}
-
-        <div className="flex w-[340px] shrink-0 flex-col border-l border-white/[0.06] bg-surface-900/40">
-          <div className="panel-header">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{reference || 'No passage selected'}</p>
-              <p className="text-[11px] text-content-muted">
-                {passage
-                  ? `${slides.length} slide${slides.length === 1 ? '' : 's'} preview`
-                  : 'Select a verse'}
-              </p>
-            </div>
-          </div>
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
-            {slides.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-white/10 p-6 text-center text-xs text-content-muted">
-                Choose a chapter and click a verse to preview it here.
-              </p>
-            ) : (
-              slides.map((slide) => (
-                <div key={slide.id}>
-                  <div className="slide-thumb">
-                    <SlideStage slide={slide} />
-                  </div>
-                  <p className="mt-1 truncate text-[11px] text-content-faint">{slide.label}</p>
-                </div>
-              ))
-            )}
-          </div>
-          <div className="space-y-2 border-t border-white/[0.06] p-3">
-            <Button
-              variant="live"
-              className="w-full"
-              icon={<Radio size={14} />}
-              onClick={() => void goLive()}
-              disabled={!passage}
-            >
-              {live.isLive ? 'Take live' : 'Go Live'}
-            </Button>
-            <Button
-              variant="secondary"
-              className="w-full"
-              onClick={() => void addToPresentation()}
-              disabled={!passage}
-            >
-              Add to presentation
-            </Button>
-          </div>
-        </div>
       </div>
     </div>
   );

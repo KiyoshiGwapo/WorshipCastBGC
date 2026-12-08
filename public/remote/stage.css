@@ -8,8 +8,8 @@ body.stage {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #020617;
-  color: #f8fbff;
+  background: var(--bg);
+  color: #f5f7fa;
 }
 
 /* Header ------------------------------------------------------------------ */
@@ -20,8 +20,8 @@ body.stage {
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(2, 6, 23, 0.9);
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(9, 10, 12, 0.92);
 }
 
 .stage-brand {
@@ -36,9 +36,10 @@ body.stage {
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #3ee6a8, #2bb3ff);
-  color: #04211a;
+  border-radius: 10px;
+  background: linear-gradient(150deg, #34d399, #059669);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: var(--accent-ink);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -49,19 +50,19 @@ body.stage {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7fe7c4;
+  color: var(--accent-bright);
 }
 
 .stage-role {
   font-size: 0.68rem;
-  color: #8496b5;
+  color: var(--muted);
 }
 
 .stage-source {
   min-width: 0;
   flex: 1;
   padding-left: 1rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid var(--line-soft);
 }
 
 .stage-source-label {
@@ -69,7 +70,7 @@ body.stage {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #6d7f9e;
+  color: var(--faint);
 }
 
 .stage-source-title {
@@ -97,12 +98,12 @@ body.stage {
 
 .stage-clock-date {
   font-size: 0.66rem;
-  color: #8496b5;
+  color: var(--muted);
 }
 
 .stage-counter {
   padding-left: 1rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid var(--line-soft);
 }
 
 .stage-counter-value {
@@ -116,7 +117,7 @@ body.stage {
   font-size: 0.6rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6d7f9e;
+  color: var(--faint);
 }
 
 /* Alert banner ------------------------------------------------------------ */
@@ -127,7 +128,7 @@ body.stage {
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 1.25rem;
-  background: #ffc247;
+  background: var(--amber);
   color: #241a00;
 }
 
@@ -168,14 +169,14 @@ body.stage {
   flex-direction: column;
   min-height: 0;
   padding: 1rem 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line-soft);
   border-radius: 16px;
-  background: rgba(8, 15, 30, 0.85);
+  background: linear-gradient(180deg, rgba(24, 28, 34, 0.6), rgba(13, 15, 18, 0.85));
 }
 
 .stage-panel-now {
-  border-color: rgba(62, 230, 168, 0.28);
-  background: linear-gradient(180deg, rgba(10, 24, 22, 0.9), rgba(4, 10, 20, 0.9));
+  border-color: rgba(16, 185, 129, 0.28);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(13, 15, 18, 0.9));
 }
 
 .stage-panel-head {
@@ -191,7 +192,7 @@ body.stage {
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6d7f9e;
+  color: var(--faint);
 }
 
 /* Lyrics and their reference are centred together as one block. */
@@ -231,7 +232,7 @@ body.stage {
 .stage-reference {
   flex: 0 0 auto;
   margin-top: 0.6rem;
-  color: #7fe7c4;
+  color: var(--accent-bright);
   font-size: clamp(0.75rem, 1.3vw, 1rem);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -250,7 +251,7 @@ body.stage {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  color: rgba(248, 251, 255, 0.66);
+  color: rgba(233, 236, 241, 0.66);
   font-size: clamp(1rem, 2.1vw, 1.7rem);
   font-weight: 500;
   line-height: 1.35;
@@ -267,8 +268,8 @@ body.stage {
   justify-content: space-between;
   gap: 1.5rem;
   padding: 0.7rem 1.25rem 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(2, 6, 23, 0.9);
+  border-top: 1px solid var(--line-soft);
+  background: rgba(9, 10, 12, 0.92);
 }
 
 .stage-notes {
@@ -278,7 +279,7 @@ body.stage {
 
 .stage-notes-text {
   margin-top: 0.15rem;
-  color: #cfe0ff;
+  color: #cfd6df;
   font-size: clamp(0.8rem, 1.4vw, 0.98rem);
   line-height: 1.4;
   white-space: pre-wrap;
@@ -291,7 +292,7 @@ body.stage {
 
 .stage-foot-hint {
   margin-top: 0.25rem;
-  color: #61718f;
+  color: var(--faint);
   font-size: 0.62rem;
   letter-spacing: 0.04em;
 }

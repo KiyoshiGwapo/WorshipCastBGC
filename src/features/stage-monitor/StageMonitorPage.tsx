@@ -76,7 +76,7 @@ export function StageMonitorPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[1.4fr_1fr]">
           <section className="flex flex-col gap-3">
-            <div className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#020617]">
+            <div className="overflow-hidden rounded-xl border border-white/[0.06] bg-surface-950">
               <div className="border-b border-white/10 px-4 py-2">
                 <div className="flex items-center justify-between">
                   <div className="min-w-0">
@@ -125,7 +125,7 @@ export function StageMonitorPage() {
               </div>
 
               {live.stageNotes ? (
-                <div className="border-t border-white/10 px-3 py-2 text-[11px] text-sky-200/80">
+                <div className="border-t border-white/10 px-3 py-2 text-[11px] text-content-muted">
                   Notes: {live.stageNotes}
                 </div>
               ) : null}

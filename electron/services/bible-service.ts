@@ -30,6 +30,10 @@ const log = createLogger('bible');
  *  3. Scrollmapper style:
  *     { "translation": "KJV", "books": [{ "name": "Genesis",
  *       "chapters": [{ "chapter": 1, "verses": [{ "verse": 1, "text": "..." }] }] }] }
+ *
+ * Book names may be English or Spanish ("Juan", "Génesis", "Apocalipsis"), so a
+ * licensed Spanish translation such as the NVI imports into canonical order. The app
+ * never downloads or ships that text: the operator imports the file they licensed.
  */
 export class BibleService {
   constructor(private readonly repository: BibleRepository) {}
@@ -84,9 +88,10 @@ export class BibleService {
     if (!fs.existsSync(filePath)) {
       throw new AppError('IMPORT_INVALID', 'That Bible dataset file could not be found.');
     }
+    const fileName = filePath.split(/[\\/]/).pop() ?? '';
     let parsed: unknown;
     try {
-      parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      parsed = JSON.parse(stripByteOrderMark(fs.readFileSync(filePath, 'utf8')));
     } catch (error) {
       log.error('Bible dataset is not valid JSON', error);
       throw new AppError(
@@ -95,13 +100,15 @@ export class BibleService {
       );
     }
 
-    const dataset = parseBibleDataset(parsed);
+    // Files exported by publishers often have no "translation" field. The file name is
+    // then the only place the code can come from ("nvi.json" -> NVI).
+    const dataset = parseBibleDataset(parsed, translationCodeFromFileName(fileName));
     const result = this.repository.importDataset(dataset);
     log.info(`Imported ${result.verses} verses for ${dataset.translation}`);
     return {
       ...result,
       translation: dataset.translation,
-      fileName: filePath.split(/[\\/]/).pop() ?? '',
+      fileName,
     };
   }
 
@@ -128,7 +135,7 @@ export class BibleService {
       if (available.length === 0) {
         throw new AppError(
           'NOT_FOUND',
-          'No Bible translation is installed yet. Import a KJV or WEB dataset from the Bible module.',
+          'No Bible translation is installed yet. Import a Bible dataset (JSON) from the Bible module. The NVI and NIV are not bundled and must be imported by the operator.',
         );
       }
       return available[0].id;
@@ -138,7 +145,7 @@ export class BibleService {
     if (available.length === 0) {
       throw new AppError(
         'NOT_FOUND',
-        'No Bible translation is installed yet. Import a KJV or WEB dataset from the Bible module.',
+        'No Bible translation is installed yet. Import a Bible dataset (JSON) from the Bible module. The NVI and NIV are not bundled and must be imported by the operator.',
       );
     }
     return available[0].id;
@@ -149,8 +156,22 @@ export class BibleService {
   }
 }
 
+/** Strip the UTF-8 byte-order mark that some publisher exports start with. */
+function stripByteOrderMark(text: string): string {
+  return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
+
+/** Translation code from a file name: `nvi.json` -> `NVI`, `_NVI.json` -> `NVI`. */
+export function translationCodeFromFileName(fileName: string): string {
+  return fileName
+    .replace(/\.[^.]+$/, '')
+    .replace(/[^A-Za-z0-9]/g, '')
+    .toUpperCase()
+    .slice(0, 8);
+}
+
 /** Parse any of the supported on-disk formats into the repository's dataset shape. */
-export function parseBibleDataset(raw: unknown): BibleDataset {
+export function parseBibleDataset(raw: unknown, fallbackTranslation?: string): BibleDataset {
   if (Array.isArray(raw)) {
     const books = raw
       .map((entry) => parseBookArrayEntry(entry))
@@ -161,7 +182,20 @@ export function parseBibleDataset(raw: unknown): BibleDataset {
         'That file does not contain any recognizable Bible books.',
       );
     }
-    return { translation: 'KJV', name: 'King James Version', license: '', books };
+    // An array has nowhere to store the translation code. Falling back to "KJV" here
+    // would overwrite the bundled King James Version with someone else's text, so the
+    // code must come from the file name or the file must declare it.
+    const code = (fallbackTranslation ?? '')
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
+      .slice(0, 8);
+    if (!code) {
+      throw new AppError(
+        'IMPORT_INVALID',
+        'The dataset does not declare a translation code. Add "translation": "NVI" to the file, or name the file nvi.json.',
+      );
+    }
+    return { translation: code, name: code, license: '', books };
   }
 
   if (!raw || typeof raw !== 'object') {
@@ -220,8 +254,14 @@ function parseBookObjectEntry(entry: unknown): ImportBook | null {
   const name = firstString(record.name, record.book);
   if (!name) return null;
 
-  // Format 3: chapters are objects with a verses array.
-  if (Array.isArray(record.chapters) && record.chapters.every((c) => c && typeof c === 'object')) {
+  // Format 3: chapters are objects with a verses array. A chapter that is itself an
+  // array is format 1 (`"chapters": [["verse one", "verse two"]]`), so it must not
+  // be treated as a chapter object.
+  if (
+    Array.isArray(record.chapters) &&
+    record.chapters.length > 0 &&
+    record.chapters.every((chapter) => isPlainObject(chapter) && Array.isArray(chapter.verses))
+  ) {
     const chapters: string[][] = [];
     for (const chapterEntry of record.chapters as Array<Record<string, unknown>>) {
       const verses = Array.isArray(chapterEntry.verses) ? chapterEntry.verses : [];
@@ -249,6 +289,10 @@ function parseBookObjectEntry(entry: unknown): ImportBook | null {
   const chapters = parseChapters(record.chapters);
   if (!chapters) return null;
   return { name: canonicalBookName(name), chapters };
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function parseChapters(value: unknown): string[][] | null {
