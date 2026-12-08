@@ -1,0 +1,322 @@
+/* Stage confidence monitor: high contrast, large type, readable across a dark stage. */
+
+body.stage {
+  /* Flex (not grid) so the optional alert banner can disappear without shifting which
+     element gets the flexible row. */
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #020617;
+  color: #f8fbff;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.stage-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(2, 6, 23, 0.9);
+}
+
+.stage-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.stage-mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #3ee6a8, #2bb3ff);
+  color: #04211a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.stage-church {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7fe7c4;
+}
+
+.stage-role {
+  font-size: 0.68rem;
+  color: #8496b5;
+}
+
+.stage-source {
+  min-width: 0;
+  flex: 1;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stage-source-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6d7f9e;
+}
+
+.stage-source-title {
+  overflow: hidden;
+  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.stage-clock-time {
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stage-clock-date {
+  font-size: 0.66rem;
+  color: #8496b5;
+}
+
+.stage-counter {
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stage-counter-value {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stage-counter-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6d7f9e;
+}
+
+/* Alert banner ------------------------------------------------------------ */
+
+.stage-banner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  background: #ffc247;
+  color: #241a00;
+}
+
+.stage-banner[hidden] {
+  display: none;
+}
+
+.stage-banner-icon {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  font-weight: 800;
+}
+
+.stage-banner-text {
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+  font-weight: 700;
+}
+
+/* Panels ------------------------------------------------------------------ */
+
+.stage-main {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0.9rem;
+  min-height: 0;
+  padding: 0.9rem 1.25rem;
+}
+
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(8, 15, 30, 0.85);
+}
+
+.stage-panel-now {
+  border-color: rgba(62, 230, 168, 0.28);
+  background: linear-gradient(180deg, rgba(10, 24, 22, 0.9), rgba(4, 10, 20, 0.9));
+}
+
+.stage-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.stage-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6d7f9e;
+}
+
+/* Lyrics and their reference are centred together as one block. */
+.stage-now-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* `safe` keeps long passages scrollable instead of clipping the first line. */
+  justify-content: safe center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stage-lyrics::-webkit-scrollbar,
+.stage-next-text::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.stage-lyrics {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A stage monitor has no mouse: scrolling is for emergencies only, so keep the
+     track hidden instead of drawing a bar over the lyrics. */
+  scrollbar-width: none;
+  color: #ffffff;
+  font-size: clamp(1.75rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.stage-reference {
+  flex: 0 0 auto;
+  margin-top: 0.6rem;
+  color: #7fe7c4;
+  font-size: clamp(0.75rem, 1.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.stage-reference:empty {
+  display: none;
+}
+
+.stage-next-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  color: rgba(248, 251, 255, 0.66);
+  font-size: clamp(1rem, 2.1vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.stage-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.7rem 1.25rem 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(2, 6, 23, 0.9);
+}
+
+.stage-notes {
+  min-width: 0;
+  flex: 1;
+}
+
+.stage-notes-text {
+  margin-top: 0.15rem;
+  color: #cfe0ff;
+  font-size: clamp(0.8rem, 1.4vw, 0.98rem);
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.stage-foot-right {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.stage-foot-hint {
+  margin-top: 0.25rem;
+  color: #61718f;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+/* Portrait tablets get a stacked layout so lyrics stay large. -------------- */
+
+@media (max-width: 900px), (orientation: portrait) {
+  .stage-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .stage-top {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .stage-source {
+    order: 3;
+    width: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stage-meta {
+    margin-left: auto;
+  }
+}
