@@ -35,11 +35,11 @@ export function RightPanel() {
   const logoUrl = settings?.logoPath ? api.media.toUrl(settings.logoPath, 'image') : null;
 
   return (
-    <aside className="flex w-[340px] shrink-0 flex-col border-l border-surface-700 bg-surface-900">
-      <div className="flex items-center justify-between border-b border-surface-700 px-4 py-3">
+    <aside className="flex w-[344px] shrink-0 flex-col border-l border-white/[0.06] bg-surface-900">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3.5">
         <div className="flex items-center gap-2">
           <Radio size={15} className={live.isLive ? 'text-live-500' : 'text-content-faint'} />
-          <h2 className="text-sm font-semibold">Live Output</h2>
+          <h2 className="text-[13.5px] font-semibold tracking-tight">Live Output</h2>
         </div>
         <span
           className={live.isLive ? 'badge badge-live' : 'badge badge-neutral'}
@@ -57,7 +57,7 @@ export function RightPanel() {
               {live.slides.length > 0 ? `${live.index + 1} / ${live.slides.length}` : '—'}
             </span>
           </div>
-          <div className="overflow-hidden rounded-lg border border-surface-600">
+          <div className="overflow-hidden rounded-xl border border-white/10">
             <div className="aspect-video w-full">
               <SlideStage
                 slide={current}
@@ -92,7 +92,7 @@ export function RightPanel() {
 
         <section>
           <span className="label">Next Slide</span>
-          <div className="overflow-hidden rounded-lg border border-surface-600">
+          <div className="overflow-hidden rounded-xl border border-white/10">
             <div className="aspect-video w-full">
               <SlideStage slide={next} showLogo={false} />
             </div>
@@ -172,7 +172,7 @@ export function RightPanel() {
           ) : null}
         </section>
 
-        <section className="space-y-2 rounded-lg border border-surface-700 bg-surface-850 p-2.5">
+        <section className="space-y-2 rounded-xl border border-white/[0.06] bg-surface-850 p-3">
           <div className="flex items-center gap-1.5">
             <MonitorPlay
               size={14}
@@ -243,7 +243,7 @@ function SlideQueue() {
               key={slide.id + index}
               type="button"
               onClick={() => void goTo(index)}
-              className="flex w-full items-center gap-2 rounded-md border border-surface-700 bg-surface-850 px-2 py-1.5 text-left hover:border-surface-600 hover:bg-surface-800"
+              className="flex w-full items-center gap-2 rounded-lg border border-white/[0.06] bg-surface-850 px-2.5 py-1.5 text-left transition hover:border-white/15 hover:bg-surface-800"
             >
               <span className="w-4 shrink-0 text-[10px] text-content-faint">{index + 1}</span>
               <span className="truncate text-[11px] text-content-muted">

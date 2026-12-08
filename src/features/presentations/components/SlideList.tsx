@@ -20,8 +20,8 @@ export function SlideList({ theme }: SlideListProps) {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   return (
-    <div className="flex w-60 shrink-0 flex-col border-r border-surface-700 bg-surface-900">
-      <div className="flex items-center justify-between border-b border-surface-700 px-3 py-2">
+    <div className="flex w-60 shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-3 py-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-content-muted">
           Slides ({slides.length})
         </p>
@@ -57,7 +57,7 @@ export function SlideList({ theme }: SlideListProps) {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-1.5 border-t border-surface-700 p-2">
+      <div className="grid grid-cols-2 gap-1.5 border-t border-white/[0.06] p-2">
         <Button
           size="sm"
           variant="ghost"
@@ -133,9 +133,7 @@ function SlideTile({
       }}
       className={clsx(
         'group rounded-lg border p-1.5 transition-colors',
-        selected
-          ? 'border-accent-500 bg-surface-800'
-          : 'border-surface-700 hover:border-surface-600',
+        selected ? 'border-accent-500 bg-surface-800' : 'border-white/[0.06] hover:border-white/10',
         dragging && 'opacity-50',
       )}
     >

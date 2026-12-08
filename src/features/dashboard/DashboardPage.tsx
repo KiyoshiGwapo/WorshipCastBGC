@@ -61,13 +61,15 @@ export function DashboardPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-surface-700 px-5 py-4">
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[0.06] px-5 pb-4 pt-5">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent-400">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-400">
             {new Date().toLocaleDateString(undefined, { weekday: 'long' })}
           </p>
-          <h1 className="mt-0.5 text-xl font-semibold">Welcome back</h1>
-          <p className="text-xs text-content-muted">
+          <h1 className="mt-1 text-[24px] font-semibold leading-tight tracking-tight">
+            Welcome back
+          </h1>
+          <p className="mt-0.5 text-xs text-content-muted">
             {new Date().toLocaleDateString(undefined, {
               year: 'numeric',
               month: 'long',
@@ -130,7 +132,7 @@ export function DashboardPage() {
             />
             <StatCard
               icon={BookOpen}
-              label="Bible translations"
+              label="Bible versions"
               value={stats.translations.length}
               hint={
                 stats.translations.map((translation) => translation.id).join(', ') ||
@@ -221,7 +223,7 @@ export function DashboardPage() {
                 </span>
               </div>
 
-              <div className="overflow-hidden rounded-lg border border-surface-700 bg-black">
+              <div className="overflow-hidden rounded-lg border border-white/[0.06] bg-black">
                 <div className="aspect-video w-full">
                   <SlideStage slide={live.isBlack || live.isClear ? null : currentSlide} />
                 </div>
@@ -277,7 +279,7 @@ export function DashboardPage() {
                 />
               </div>
 
-              <div className="mt-3 space-y-1 border-t border-surface-700 pt-2 text-[11px]">
+              <div className="mt-3 space-y-1 border-t border-white/[0.06] pt-2 text-[11px]">
                 <p className="flex items-center gap-1.5 text-content-muted">
                   <span
                     className={clsx(
@@ -323,7 +325,7 @@ export function DashboardPage() {
                 No songs yet. Add your first song or import a song file.
               </p>
             ) : (
-              <ul className="divide-y divide-surface-800">
+              <ul className="divide-y divide-white/[0.06]">
                 {[...stats.songs]
                   .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
                   .slice(0, 5)
@@ -349,7 +351,7 @@ export function DashboardPage() {
           </section>
 
           {hasSampleContent ? (
-            <p className="rounded-lg border border-surface-700 bg-surface-900 px-3 py-2 text-[11px] text-content-faint">
+            <p className="rounded-xl border border-white/[0.06] bg-surface-900 px-3.5 py-2.5 text-[11px] leading-relaxed text-content-faint">
               <Film size={11} className="mr-1 inline" />
               Sample content is included to demonstrate the app. Sample songs, presentations and
               services are labelled and can be deleted safely. Settings:{' '}
@@ -381,13 +383,19 @@ function StatCard({
   onClick: () => void;
 }) {
   return (
-    <button type="button" onClick={onClick} className="card card-hover p-3 text-left">
-      <div className="flex items-center gap-2 text-content-muted">
-        <Icon size={14} />
-        <span className="text-[11px] font-medium uppercase tracking-wide">{label}</span>
+    <button type="button" onClick={onClick} className="card card-hover p-4 text-left">
+      <div className="flex items-center gap-2.5">
+        <span className="stat-tile">
+          <Icon size={16} />
+        </span>
+        <span className="truncate whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-content-faint">
+          {label}
+        </span>
       </div>
-      <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
-      <p className="truncate text-[11px] text-content-faint">{hint}</p>
+      <p className="mt-3 text-[28px] font-semibold leading-none tracking-tight tabular-nums">
+        {value}
+      </p>
+      <p className="mt-1 truncate text-[11px] text-content-faint">{hint}</p>
     </button>
   );
 }

@@ -74,7 +74,7 @@ export function PresentationEditorPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex flex-wrap items-center gap-2 border-b border-surface-700 bg-surface-900/60 px-4 py-2.5">
+      <header className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] bg-surface-900/60 px-4 py-2.5">
         <Button
           size="sm"
           variant="ghost"

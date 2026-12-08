@@ -169,7 +169,7 @@ export function BiblePage() {
         <BibleNavigator />
         {state.searchResult ? <BibleSearchResults /> : <BibleReader />}
 
-        <div className="flex w-[340px] shrink-0 flex-col border-l border-surface-700 bg-surface-900/40">
+        <div className="flex w-[340px] shrink-0 flex-col border-l border-white/[0.06] bg-surface-900/40">
           <div className="panel-header">
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">{reference || 'No passage selected'}</p>
@@ -182,7 +182,7 @@ export function BiblePage() {
           </div>
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
             {slides.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-surface-600 p-6 text-center text-xs text-content-muted">
+              <p className="rounded-lg border border-dashed border-white/10 p-6 text-center text-xs text-content-muted">
                 Choose a chapter and click a verse to preview it here.
               </p>
             ) : (
@@ -196,7 +196,7 @@ export function BiblePage() {
               ))
             )}
           </div>
-          <div className="space-y-2 border-t border-surface-700 p-3">
+          <div className="space-y-2 border-t border-white/[0.06] p-3">
             <Button
               variant="live"
               className="w-full"

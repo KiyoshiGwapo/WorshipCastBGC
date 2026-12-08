@@ -129,7 +129,7 @@ export function ThemeForm({ disabled }: ThemeFormProps) {
               <input
                 id="theme-color"
                 type="color"
-                className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+                className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
                 value={settings.color}
                 onChange={(event) => update({ color: event.target.value })}
               />
@@ -141,7 +141,7 @@ export function ThemeForm({ disabled }: ThemeFormProps) {
               <input
                 id="theme-bg"
                 type="color"
-                className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+                className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
                 value={settings.backgroundColor}
                 onChange={(event) => update({ backgroundColor: event.target.value })}
               />
@@ -236,7 +236,7 @@ export function ThemeForm({ disabled }: ThemeFormProps) {
               <input
                 id="theme-outline-color"
                 type="color"
-                className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+                className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
                 value={settings.outlineColor}
                 onChange={(event) => update({ outlineColor: event.target.value })}
               />
@@ -260,7 +260,7 @@ export function ThemeForm({ disabled }: ThemeFormProps) {
                 <input
                   id="theme-shadow-color"
                   type="color"
-                  className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+                  className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
                   value={settings.shadowColor}
                   onChange={(event) => update({ shadowColor: event.target.value })}
                 />
@@ -286,7 +286,7 @@ export function ThemeForm({ disabled }: ThemeFormProps) {
 
         <section className="space-y-2">
           <p className="label mb-0">Background media</p>
-          <div className="rounded-lg border border-surface-700 p-2">
+          <div className="rounded-lg border border-white/[0.06] p-2">
             <p className="mb-1 flex items-center gap-1 text-[11px] text-content-muted">
               <ImageIcon size={12} /> Background image
             </p>
@@ -309,7 +309,7 @@ export function ThemeForm({ disabled }: ThemeFormProps) {
               ) : null}
             </div>
           </div>
-          <div className="rounded-lg border border-surface-700 p-2">
+          <div className="rounded-lg border border-white/[0.06] p-2">
             <p className="mb-1 flex items-center gap-1 text-[11px] text-content-muted">
               <Film size={12} /> Background video
             </p>

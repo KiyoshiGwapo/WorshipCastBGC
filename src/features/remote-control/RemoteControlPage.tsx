@@ -180,7 +180,7 @@ export function RemoteControlPage() {
                 the PIN is not sent with every tap.
               </p>
               <div className="mt-2 flex items-center gap-2">
-                <span className="rounded-lg border border-surface-600 bg-surface-950 px-3 py-1.5 font-mono text-lg tracking-[0.35em]">
+                <span className="rounded-lg border border-white/10 bg-surface-950 px-3 py-1.5 font-mono text-lg tracking-[0.35em]">
                   {settings?.remotePin ?? '----'}
                 </span>
                 <Button

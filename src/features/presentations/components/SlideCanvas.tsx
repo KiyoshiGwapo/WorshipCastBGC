@@ -33,14 +33,14 @@ export function SlideCanvas({ slide, theme }: SlideCanvasProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 flex-1 items-center justify-center bg-[#04060c] p-4">
-        <div className="w-full max-w-4xl overflow-hidden rounded-lg border border-surface-700 shadow-panel">
+        <div className="w-full max-w-4xl overflow-hidden rounded-lg border border-white/[0.06] shadow-panel">
           <div className="aspect-video w-full">
             <SlideStage slide={liveSlide} />
           </div>
         </div>
       </div>
 
-      <div className="shrink-0 space-y-3 border-t border-surface-700 bg-surface-900 p-3">
+      <div className="shrink-0 space-y-3 border-t border-white/[0.06] bg-surface-900 p-3">
         <div className="grid grid-cols-[1fr_200px_1fr] gap-3">
           <div>
             <label className="label" htmlFor="slide-label">

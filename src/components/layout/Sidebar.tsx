@@ -47,55 +47,57 @@ const SYSTEM_NAV: NavItem[] = [
  */
 export function Sidebar() {
   return (
-    <nav className="flex w-60 shrink-0 flex-col border-r border-surface-700 bg-surface-900">
-      <div className="flex items-center gap-2 border-b border-surface-700 px-4 py-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-500 text-surface-950">
+    <nav className="flex w-[252px] shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
+      <div className="flex items-center gap-2.5 px-4 pb-4 pt-5">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 text-[#04241b] shadow-glow">
           <Sparkles size={17} />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold leading-tight">{APP_NAME}</p>
-          <p className="truncate text-[10px] uppercase tracking-widest text-content-faint">
+          <p className="truncate text-[13.5px] font-semibold leading-tight tracking-tight">
+            {APP_NAME}
+          </p>
+          <p className="truncate text-[10px] uppercase tracking-[0.16em] text-content-faint">
             Presentation
           </p>
         </div>
       </div>
 
-      <div className="flex-1 space-y-4 overflow-y-auto px-2 py-3">
+      <div className="flex-1 space-y-5 overflow-y-auto px-2.5 py-2">
         <NavSection items={PRIMARY_NAV} />
-        <div>
-          <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-content-faint">
-            Live
-          </p>
-          <NavSection items={LIVE_NAV} />
-        </div>
-        <div>
-          <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-content-faint">
-            System
-          </p>
-          <NavSection items={SYSTEM_NAV} />
-        </div>
+        <NavSection label="Live" items={LIVE_NAV} />
+        <NavSection label="System" items={SYSTEM_NAV} />
       </div>
 
-      <div className="border-t border-surface-700 px-3 py-2 text-[10px] text-content-faint">
-        Offline-first · Works without internet
+      <div className="m-2.5 flex items-center gap-2 rounded-xl border border-white/[0.06] bg-surface-850 px-3 py-2">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+        <p className="truncate text-[11px] text-content-muted">
+          Offline-first · works without internet
+        </p>
       </div>
     </nav>
   );
 }
 
-function NavSection({ items }: { items: NavItem[] }) {
+function NavSection({ items, label }: { items: NavItem[]; label?: string }) {
   return (
-    <div className="space-y-0.5">
-      {items.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          className={({ isActive }) => clsx('nav-item', isActive && 'nav-item-active')}
-        >
-          <item.icon size={16} className="shrink-0" />
-          <span className="truncate">{item.label}</span>
-        </NavLink>
-      ))}
+    <div>
+      {label ? (
+        <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-content-faint">
+          {label}
+        </p>
+      ) : null}
+      <div className="space-y-0.5">
+        {items.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) => clsx('nav-item', isActive && 'nav-item-active')}
+          >
+            <item.icon size={16} className="shrink-0" />
+            <span className="truncate">{item.label}</span>
+          </NavLink>
+        ))}
+      </div>
     </div>
   );
 }

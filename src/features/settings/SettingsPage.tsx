@@ -217,7 +217,7 @@ export function SettingsPage() {
               </Field>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-surface-700 bg-surface-900 px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.06] bg-surface-900 px-3 py-2 text-xs">
               <span className={projector?.open ? 'badge badge-live' : 'badge badge-neutral'}>
                 {projector?.open ? 'Projector open' : 'Projector closed'}
               </span>
@@ -359,7 +359,7 @@ export function SettingsPage() {
               </div>
             ) : null}
 
-            <div className="grid gap-1 rounded-lg border border-surface-700 bg-surface-900 p-3 text-[11px] text-content-muted">
+            <div className="grid gap-1 rounded-lg border border-white/[0.06] bg-surface-900 p-3 text-[11px] text-content-muted">
               <p>
                 Status:{' '}
                 <span className="text-content">

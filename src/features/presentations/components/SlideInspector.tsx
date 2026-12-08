@@ -30,7 +30,7 @@ export function SlideInspector({ slide, theme }: SlideInspectorProps) {
 
   if (!slide) {
     return (
-      <aside className="w-80 shrink-0 border-l border-surface-700 bg-surface-900 p-4">
+      <aside className="w-80 shrink-0 border-l border-white/[0.06] bg-surface-900 p-4">
         <p className="text-xs text-content-muted">Select a slide to edit its appearance.</p>
       </aside>
     );
@@ -53,7 +53,7 @@ export function SlideInspector({ slide, theme }: SlideInspectorProps) {
   const transitionDuration = style.transitionDuration ?? theme.transitionDuration;
 
   return (
-    <aside className="flex w-80 shrink-0 flex-col border-l border-surface-700 bg-surface-900">
+    <aside className="flex w-80 shrink-0 flex-col border-l border-white/[0.06] bg-surface-900">
       <div className="panel-header">
         <p className="text-sm font-semibold">Slide appearance</p>
         <Button
@@ -138,7 +138,7 @@ export function SlideInspector({ slide, theme }: SlideInspectorProps) {
               <input
                 id="style-color"
                 type="color"
-                className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+                className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
                 value={color}
                 onChange={(event) => updateStyle(slide.id, { color: event.target.value })}
               />
@@ -235,7 +235,7 @@ export function SlideInspector({ slide, theme }: SlideInspectorProps) {
               <input
                 id="style-outline-color"
                 type="color"
-                className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+                className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
                 value={outlineColor}
                 onChange={(event) => updateStyle(slide.id, { outlineColor: event.target.value })}
               />
@@ -270,13 +270,13 @@ export function SlideInspector({ slide, theme }: SlideInspectorProps) {
             <input
               id="style-bg"
               type="color"
-              className="h-9 w-full cursor-pointer rounded-lg border border-surface-600 bg-surface-900"
+              className="h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-surface-900"
               value={backgroundColor}
               onChange={(event) => updateStyle(slide.id, { backgroundColor: event.target.value })}
             />
           </div>
 
-          <div className="rounded-lg border border-surface-700 p-2">
+          <div className="rounded-lg border border-white/[0.06] p-2">
             <p className="mb-1 flex items-center gap-1 text-[11px] text-content-muted">
               <ImageIcon size={12} /> Image background
             </p>
@@ -300,7 +300,7 @@ export function SlideInspector({ slide, theme }: SlideInspectorProps) {
             </div>
           </div>
 
-          <div className="rounded-lg border border-surface-700 p-2">
+          <div className="rounded-lg border border-white/[0.06] p-2">
             <p className="mb-1 flex items-center gap-1 text-[11px] text-content-muted">
               <Film size={12} /> Video background
             </p>

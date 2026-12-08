@@ -21,7 +21,7 @@ export function BibleSearchResults() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between border-b border-surface-700 px-4 py-2">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2">
         <div>
           <p className="text-sm font-semibold">Results for “{searchText}”</p>
           <p className="text-[11px] text-content-faint">
