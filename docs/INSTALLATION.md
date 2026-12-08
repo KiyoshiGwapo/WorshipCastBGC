@@ -20,7 +20,7 @@ backups). Delete that folder by hand only when you intend to erase everything.
 
 ### First launch
 
-- The bundled KJV is imported (a few seconds), built-in themes are installed, and a handful of
+- The bundled Bibles (KJV and RVR) are imported (a few seconds), built-in themes are installed, and a handful of
   sample songs, one presentation and one schedule are added so the workspace is not empty.
 - Open **Settings → Network**, enable the LAN server, and note the address
   (`http://192.168.x.x:5588`) and the PIN. Change the PIN from the default `4821`.

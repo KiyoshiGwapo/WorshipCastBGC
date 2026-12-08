@@ -82,7 +82,7 @@ function prepareDirectories(): AppPaths {
     backupDirectory,
     logPath,
     webRoot: bundledAssetPath('remote'),
-    bundledBiblePath: bundledAssetPath('sample-data', 'bible', 'kjv.json'),
+    bundledBibleDirectory: bundledAssetPath('sample-data', 'bible'),
   };
 }
 
@@ -179,7 +179,7 @@ async function bootstrap(): Promise<void> {
       songs,
       bible,
       themes,
-      bundledBiblePath: paths.bundledBiblePath,
+      bundledBibleDirectory: paths.bundledBibleDirectory,
     });
   } catch (error) {
     log.error('Seeding failed; the app will start with the existing data', error);

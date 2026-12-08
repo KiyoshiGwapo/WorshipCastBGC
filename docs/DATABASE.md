@@ -9,7 +9,7 @@ electron/database/
   connection.ts      open/close, pragmas, transaction + LIKE helpers
   migrations/        ordered, versioned schema changes
   repositories/      one class per table, the only place SQL is written
-  seeds/             first-launch sample content and bundled KJV import
+  seeds/             first-launch sample content and bundled Bible import (KJV + RVR)
   index.ts           DatabaseContext: the connection plus every repository
 ```
 

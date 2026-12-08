@@ -7,7 +7,12 @@ import type {
   BibleVerse,
 } from '../../../shared/models';
 import { AppError } from '../../utils/errors';
-import { getBookPosition, getTestament, normalizeBookName } from '../canonical-books';
+import {
+  canonicalBookName,
+  getBookPosition,
+  getTestament,
+  normalizeBookName,
+} from '../canonical-books';
 import { likePattern, nowIso, type SqliteDatabase } from '../connection';
 
 export interface ImportBook {
@@ -234,6 +239,11 @@ export class BibleRepository {
           });
         });
       }
+      // Raising inside the transaction rolls everything back, so a malformed dataset
+      // never leaves an empty translation behind.
+      if (count === 0) {
+        throw new AppError('IMPORT_INVALID', 'No verses could be read from that Bible dataset.');
+      }
       upsertMeta.run({
         id: translation,
         name: dataset.name || translation,
@@ -244,11 +254,7 @@ export class BibleRepository {
       return count;
     });
 
-    const verses = importAll();
-    if (verses === 0) {
-      throw new AppError('IMPORT_INVALID', 'No verses could be read from that Bible dataset.');
-    }
-    return { verses };
+    return { verses: importAll() };
   }
 
   removeTranslation(translation: string): void {
@@ -288,12 +294,17 @@ export class BibleRepository {
     const start = match[3] ? Number(match[3]) : 1;
     const end = match[4] ? Number(match[4]) : start;
 
+    // Imported translations store canonical English book names, but the operator may
+    // type the name in the language of the text ("Juan 3:16" in an NVI). Resolving the
+    // alias first keeps references working for both languages.
+    const canonical = canonicalBookName(bookInput);
     const bookRow = this.db
       .prepare(
         `SELECT book FROM bible_verses WHERE translation = ? AND
-         (book = ? COLLATE NOCASE OR book LIKE ? ESCAPE '\\') LIMIT 1`,
+         (book = ? COLLATE NOCASE OR book = ? COLLATE NOCASE OR book LIKE ? ESCAPE '\\')
+         LIMIT 1`,
       )
-      .get(translation, bookInput, `${normalizeBookName(bookInput)}%`) as
+      .get(translation, canonical, bookInput, `${normalizeBookName(bookInput)}%`) as
       { book: string } | undefined;
     if (!bookRow) return null;
 

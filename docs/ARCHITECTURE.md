@@ -107,7 +107,7 @@ image.
 - No runtime `fetch`, `<link>` or `<script>` points outside the app.
 - Fonts are bundled (`src/assets/fonts`, SIL OFL) instead of downloaded, and the LAN pages use
   system fonts only.
-- The KJV dataset is bundled and imported locally on first run.
+- The KJV and RVR (Spanish) datasets are bundled and imported locally on first run.
 - The LAN pages are hand-written ES5-friendly JS; nothing is compiled or downloaded.
 
 `tests/integration/network.test.ts` asserts that the served pages contain no external URLs.

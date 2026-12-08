@@ -35,8 +35,8 @@ export interface AppPaths {
   logPath: string;
   /** Folder with the LAN stage/remote pages. */
   webRoot: string;
-  /** Bundled public-domain Bible dataset. */
-  bundledBiblePath: string;
+  /** Folder with the bundled public-domain Bible datasets. */
+  bundledBibleDirectory: string;
 }
 
 /**

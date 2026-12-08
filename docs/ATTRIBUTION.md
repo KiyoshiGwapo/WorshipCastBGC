@@ -26,7 +26,14 @@ distributed inside the installer.
 
 ## Bundled scripture
 
-`public/sample-data/bible/kjv.json` — **King James Version**, 66 books, 31,102 verses.
+`public/sample-data/bible/kjv.json` — **King James Version** (English), 66 books, 31,102 verses.
+
+`public/sample-data/bible/rvr.json` — **Reina-Valera 1909** (Spanish), 66 books, 31,102 verses,
+rebuilt from the public-domain `SpaRV` dataset in
+[scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases).
+
+> The Reina-Valera revision of 1909 is in the **public domain**. The app does not bundle the
+> NVI/NIV, because those texts are copyrighted by Biblica and may not be redistributed.
 
 > The King James Version of the Bible is in the **public domain** in most jurisdictions
 > (first published 1611; Crown copyright expired). The dataset records
@@ -37,12 +44,39 @@ distributed inside the installer.
 > from Cambridge University Press. Ship the app without the bundled dataset
 > (`public/sample-data`) or replace it with another translation if that applies to you.
 
-Other translations imported by the operator are **not** bundled. The import screen requires a
-translation name and licence string, which is stored with the dataset and displayed in the
-translation list so the operator can see what they loaded. Licences such as NIV, ESV, NKJV and
-NLT restrict distribution and projection; the operator is responsible for holding the
-appropriate licence (for example through CCLI or the publisher). The app does not download or
-redistribute them.
+Other translations imported by the operator are **not** bundled. Licences such as NVI, NIV,
+ESV, NKJV and NLT restrict distribution and projection; the operator is responsible for
+holding the appropriate licence (for example through CCLI or the publisher). The app does not
+download or redistribute them.
+
+### Importing a licensed NVI or NIV
+
+**Bible → Import** opens a file picker and reads a JSON file from disk. Nothing is fetched
+from the network. A licensed NVI file must be exported to JSON by the licence holder in one
+of these shapes, with a `translation` code (`"NVI"`), a `name`, and a licence or copyright
+string that is stored with the translation:
+
+```json
+{
+  "translation": "NVI",
+  "name": "Nueva Versión Internacional",
+  "license": "Licensed to <church name> by Biblica",
+  "books": [
+    { "name": "Juan", "chapters": [{ "chapter": 1, "verses": [{ "verse": 1, "text": "…" }] }] }
+  ]
+}
+```
+
+- Book names may be English (`John`) or Spanish (`Juan`, `Génesis`, `Apocalipsis`); accents
+  are ignored, and the books are stored in canonical order.
+- The `books` array also accepts `"chapters": [["verse 1", "verse 2"]]`, and the whole file
+  may be a plain array of books. In that case the code comes from the file name
+  (`nvi.json` → `NVI`), so an import without a code never overwrites the bundled KJV.
+- The licence string appears in the translation list, so it is clear what was loaded.
+- Importing the same code again replaces that translation completely.
+
+The NVI and NIV are not shipped and cannot be enabled from this repository. Do not commit a
+licensed dataset to the repository or include it in an installer.
 
 ## Fonts
 

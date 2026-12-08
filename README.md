@@ -124,7 +124,7 @@ electron/       main process: windows, database, services, IPC, LAN server
 shared/         types and pure helpers used by both processes
 src/            React renderer (operator workspace)
 public/remote/  the LAN pages, served as-is
-public/sample-data/  bundled KJV dataset
+public/sample-data/  bundled Bible datasets (KJV + RVR)
 tests/          Vitest unit and integration tests
 build/          installer resources (icon)
 scripts/        icon generation, Bible conversion, clean
