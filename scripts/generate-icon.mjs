@@ -18,11 +18,11 @@ const SIZES = [16, 32, 48, 256];
 const BUILD_DIR = path.join(process.cwd(), 'build');
 
 const COLORS = {
-  top: [13, 24, 39],
-  bottom: [8, 14, 24],
-  screenFill: [12, 22, 34],
-  accent: [62, 230, 168],
-  text: [245, 248, 252],
+  top: [24, 28, 34],
+  bottom: [9, 10, 12],
+  screenFill: [14, 18, 22],
+  accent: [16, 185, 129],
+  text: [233, 236, 241],
 };
 
 function hexToRgb(hex) {
@@ -33,7 +33,7 @@ function hexToRgb(hex) {
   ];
 }
 
-const accent = hexToRgb('#3ee6a8');
+const accent = hexToRgb('#10b981');
 
 function mix(a, b, t) {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];

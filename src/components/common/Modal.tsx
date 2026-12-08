@@ -64,7 +64,7 @@ export function Modal({
         </div>
         <div className="max-h-[70vh] overflow-y-auto p-4">{children}</div>
         {footer ? (
-          <div className="flex justify-end gap-2 border-t border-surface-700 bg-surface-900/60 px-4 py-3">
+          <div className="flex justify-end gap-2 border-t border-white/[0.06] bg-surface-900/60 px-4 py-3">
             {footer}
           </div>
         ) : null}

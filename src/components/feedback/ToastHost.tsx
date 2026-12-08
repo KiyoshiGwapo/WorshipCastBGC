@@ -10,7 +10,7 @@ const ICONS = {
 } satisfies Record<ToastKind, typeof Info>;
 
 const COLORS: Record<ToastKind, string> = {
-  info: 'border-surface-600 text-content',
+  info: 'border-white/10 text-content',
   success: 'border-ok-500/40 text-ok-400',
   warning: 'border-amber-500/40 text-amber-300',
   error: 'border-live-500/50 text-live-400',

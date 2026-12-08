@@ -29,8 +29,8 @@ export function SongList() {
   const allCategories = Array.from(new Set([...SONG_CATEGORIES, ...categories])).sort();
 
   return (
-    <div className="flex h-full w-72 shrink-0 flex-col border-r border-surface-700 bg-surface-900">
-      <div className="space-y-2 border-b border-surface-700 p-3">
+    <div className="flex h-full w-64 shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
+      <div className="space-y-2 border-b border-white/[0.06] p-3">
         <div className="flex gap-2">
           <Button
             variant="primary"
@@ -51,11 +51,7 @@ export function SongList() {
             Import
           </Button>
         </div>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder="Search title, author or lyrics"
-        />
+        <SearchInput value={query} onChange={setQuery} placeholder="Search songs…" />
         <select
           className="input input-sm"
           value={category}
@@ -112,7 +108,7 @@ export function SongList() {
         )}
       </div>
 
-      <div className="border-t border-surface-700 px-3 py-2 text-[11px] text-content-faint">
+      <div className="border-t border-white/[0.06] px-3 py-2 text-[11px] text-content-faint">
         {songs.length} song{songs.length === 1 ? '' : 's'}
       </div>
     </div>

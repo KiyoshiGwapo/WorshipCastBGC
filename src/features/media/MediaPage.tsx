@@ -61,7 +61,7 @@ export function MediaPage() {
         }
       />
 
-      <div className="flex items-center gap-2 border-b border-surface-700 px-4 py-2">
+      <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-2">
         <SearchInput
           value={search}
           onChange={(value) => store.setSearch(value)}
@@ -120,7 +120,7 @@ export function MediaPage() {
                 <button
                   type="button"
                   onClick={() => setSelected(asset)}
-                  className="group w-full overflow-hidden rounded-xl border border-surface-700 bg-surface-850 text-left transition-colors hover:border-surface-600"
+                  className="group w-full overflow-hidden rounded-xl border border-white/[0.06] bg-surface-850 text-left transition-colors hover:border-white/10"
                 >
                   <div className="relative aspect-video w-full bg-black">
                     {asset.missing ? (
@@ -217,7 +217,7 @@ function MediaDetailModal({ asset, onClose }: { asset: MediaAsset | null; onClos
       }
     >
       <div className="space-y-3">
-        <div className="overflow-hidden rounded-lg border border-surface-700 bg-black">
+        <div className="overflow-hidden rounded-lg border border-white/[0.06] bg-black">
           <div className="aspect-video w-full">
             {asset.type === 'image' ? (
               <img
@@ -269,7 +269,7 @@ function MediaDetailModal({ asset, onClose }: { asset: MediaAsset | null; onClos
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-2 rounded-lg border border-surface-700 bg-surface-900 p-3 text-[11px]">
+        <dl className="grid grid-cols-2 gap-2 rounded-lg border border-white/[0.06] bg-surface-900 p-3 text-[11px]">
           <Info label="Type" value={asset.type} />
           <Info label="Size" value={formatBytes(asset.sizeBytes)} />
           <Info

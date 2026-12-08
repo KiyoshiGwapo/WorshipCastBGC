@@ -2,7 +2,11 @@ import type { Config } from 'tailwindcss';
 
 /**
  * Design tokens for WorshipCastBGC.
- * Keep colors here instead of scattering raw hex values through components.
+ *
+ * The palette is deliberately neutral: graphite surfaces with a single emerald accent,
+ * so nothing in the interface reads blue/violet. Red is reserved for "on air" and
+ * destructive actions, amber only for warnings. Keep colors here instead of scattering
+ * raw hex values through components.
  */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -10,25 +14,25 @@ export default {
     extend: {
       colors: {
         surface: {
-          950: '#05080f',
-          900: '#080d18',
-          850: '#0c1322',
-          800: '#101a2c',
-          750: '#152238',
-          700: '#1b2b45',
-          600: '#25395a',
+          950: '#090a0c',
+          900: '#0d0f12',
+          850: '#12151a',
+          800: '#181c22',
+          750: '#1e232a',
+          700: '#262c35',
+          600: '#39414c',
         },
         accent: {
-          300: '#ffd27a',
-          400: '#f7c15c',
-          500: '#f0ad3c',
-          600: '#d8902a',
-          700: '#a86e1d',
+          300: '#6ee7b7',
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+          700: '#047857',
         },
         content: {
-          DEFAULT: '#e8eef8',
-          muted: '#8fa1bb',
-          faint: '#61718a',
+          DEFAULT: '#e9ecf1',
+          muted: '#9aa3af',
+          faint: '#6a7380',
         },
         live: {
           400: '#fb7185',
@@ -47,8 +51,10 @@ export default {
         mono: ['JetBrains Mono', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        panel: '0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 30px rgba(0,0,0,0.35)',
-        glow: '0 0 0 1px rgba(240,173,60,0.35), 0 0 24px rgba(240,173,60,0.18)',
+        panel:
+          'inset 0 1px 0 rgba(255,255,255,0.035), 0 1px 2px rgba(0,0,0,0.35), 0 18px 40px -24px rgba(0,0,0,0.75)',
+        pop: '0 20px 50px -20px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.35)',
+        glow: '0 0 0 1px rgba(16,185,129,0.35), 0 8px 28px -8px rgba(16,185,129,0.35)',
       },
       keyframes: {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
@@ -62,9 +68,9 @@ export default {
         },
       },
       animation: {
-        'fade-in': 'fadeIn 200ms ease-out',
-        'slide-in': 'slideIn 260ms ease-out',
-        'zoom-in': 'zoomIn 220ms ease-out',
+        'fade-in': 'fadeIn 180ms ease-out',
+        'slide-in': 'slideIn 240ms ease-out',
+        'zoom-in': 'zoomIn 200ms ease-out',
       },
     },
   },

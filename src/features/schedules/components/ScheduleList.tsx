@@ -12,8 +12,8 @@ export function ScheduleList() {
   const store = useScheduleStore();
 
   return (
-    <div className="flex h-full w-72 shrink-0 flex-col border-r border-surface-700 bg-surface-900">
-      <div className="border-b border-surface-700 p-3">
+    <div className="flex h-full w-72 shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
+      <div className="border-b border-white/[0.06] p-3">
         <Button
           variant="primary"
           size="sm"

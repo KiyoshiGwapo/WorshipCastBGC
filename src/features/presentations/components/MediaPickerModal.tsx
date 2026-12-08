@@ -61,7 +61,7 @@ export function MediaPickerModal({ open, type, title, onClose, onSelect }: Media
       {loading ? (
         <p className="p-6 text-center text-sm text-content-muted">Loading media…</p>
       ) : assets.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-surface-600 p-8 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-white/10 p-8 text-center">
           {type === 'video' ? (
             <Film size={22} className="text-content-faint" />
           ) : (
@@ -82,7 +82,7 @@ export function MediaPickerModal({ open, type, title, onClose, onSelect }: Media
                 onSelect(asset);
                 onClose();
               }}
-              className="group overflow-hidden rounded-lg border border-surface-600 bg-surface-900 text-left hover:border-accent-500"
+              className="group overflow-hidden rounded-lg border border-white/10 bg-surface-900 text-left hover:border-accent-500"
             >
               <div className="aspect-video w-full bg-black">
                 {asset.type === 'image' ? (

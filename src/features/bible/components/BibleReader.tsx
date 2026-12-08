@@ -19,7 +19,7 @@ export function BibleReader() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-surface-700 bg-surface-950/95 px-4 py-2 backdrop-blur">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.06] bg-surface-950/95 px-4 py-2 backdrop-blur">
         <h2 className="text-sm font-semibold">
           {book || 'Select a book'} {chapter}
           <span className="ml-2 text-[11px] font-normal text-content-faint">{translation}</span>

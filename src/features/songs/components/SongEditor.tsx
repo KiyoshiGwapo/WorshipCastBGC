@@ -151,7 +151,7 @@ export function SongEditor({ song, theme }: SongEditorProps) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-700 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-2.5">
         <div className="flex items-center gap-2">
           <Button
             size="sm"
@@ -216,175 +216,179 @@ export function SongEditor({ song, theme }: SongEditorProps) {
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_360px]">
-        <div className="overflow-y-auto px-4 py-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="col-span-2">
-              <label className="label" htmlFor="song-title">
-                Title
-              </label>
-              <input
-                id="song-title"
-                className="input text-base font-semibold"
-                value={draft.title}
-                onChange={(event) => patch({ title: event.target.value })}
-              />
-            </div>
-            <div>
-              <label className="label" htmlFor="song-author">
-                Author
-              </label>
-              <input
-                id="song-author"
-                className="input"
-                value={draft.author}
-                onChange={(event) => patch({ author: event.target.value })}
-              />
-            </div>
-            <div>
-              <label className="label" htmlFor="song-category">
-                Category
-              </label>
-              <select
-                id="song-category"
-                className="input"
-                value={draft.category}
-                onChange={(event) => patch({ category: event.target.value })}
-              >
-                <option value="">No category</option>
-                {Array.from(new Set([...SONG_CATEGORIES, draft.category].filter(Boolean))).map(
-                  (category) => (
-                    <option key={category} value={category}>
-                      {category}
-                    </option>
-                  ),
-                )}
-              </select>
-            </div>
-            <div>
-              <label className="label" htmlFor="song-copyright">
-                Copyright
-              </label>
-              <input
-                id="song-copyright"
-                className="input"
-                value={draft.copyright}
-                onChange={(event) => patch({ copyright: event.target.value })}
-              />
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div>
-                <label className="label" htmlFor="song-ccli">
-                  CCLI
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 p-4">
+          <div className="min-w-0">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="col-span-2">
+                <label className="label" htmlFor="song-title">
+                  Title
                 </label>
                 <input
-                  id="song-ccli"
-                  className="input"
-                  value={draft.ccliNumber}
-                  onChange={(event) => patch({ ccliNumber: event.target.value })}
+                  id="song-title"
+                  className="input text-base font-semibold"
+                  value={draft.title}
+                  onChange={(event) => patch({ title: event.target.value })}
                 />
               </div>
               <div>
-                <label className="label" htmlFor="song-key">
-                  Key
+                <label className="label" htmlFor="song-author">
+                  Author
                 </label>
                 <input
-                  id="song-key"
+                  id="song-author"
                   className="input"
-                  value={draft.songKey}
-                  onChange={(event) => patch({ songKey: event.target.value })}
+                  value={draft.author}
+                  onChange={(event) => patch({ author: event.target.value })}
                 />
               </div>
               <div>
-                <label className="label" htmlFor="song-tempo">
-                  Tempo
+                <label className="label" htmlFor="song-category">
+                  Category
                 </label>
-                <input
-                  id="song-tempo"
+                <select
+                  id="song-category"
                   className="input"
-                  value={draft.tempo}
-                  onChange={(event) => patch({ tempo: event.target.value })}
-                />
-              </div>
-            </div>
-            <div className="col-span-2">
-              <label className="label" htmlFor="song-notes">
-                Notes (not projected)
-              </label>
-              <textarea
-                id="song-notes"
-                className="input"
-                rows={2}
-                value={draft.notes}
-                onChange={(event) => patch({ notes: event.target.value })}
-              />
-            </div>
-          </div>
-
-          {song.isSample ? (
-            <p className="mt-3 rounded-lg border border-accent-500/30 bg-accent-500/5 px-3 py-2 text-[11px] text-accent-300">
-              This is sample content shipped with WorshipCastBGC. Edit or delete it freely.
-            </p>
-          ) : null}
-
-          <div className="mt-5 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Lyric sections</h2>
-            <div className="flex flex-wrap gap-1.5">
-              {SONG_SECTION_TYPES.map((option) => (
-                <Button
-                  key={option.type}
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => commit(addSection(draft, option.type))}
+                  value={draft.category}
+                  onChange={(event) => patch({ category: event.target.value })}
                 >
-                  <Plus size={12} /> {option.label}
-                </Button>
-              ))}
+                  <option value="">No category</option>
+                  {Array.from(new Set([...SONG_CATEGORIES, draft.category].filter(Boolean))).map(
+                    (category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ),
+                  )}
+                </select>
+              </div>
+              <div className="col-span-2">
+                <label className="label" htmlFor="song-copyright">
+                  Copyright
+                </label>
+                <input
+                  id="song-copyright"
+                  className="input"
+                  value={draft.copyright}
+                  onChange={(event) => patch({ copyright: event.target.value })}
+                />
+              </div>
+              <div className="col-span-2 grid grid-cols-3 gap-2">
+                <div>
+                  <label className="label" htmlFor="song-ccli">
+                    CCLI
+                  </label>
+                  <input
+                    id="song-ccli"
+                    className="input"
+                    value={draft.ccliNumber}
+                    onChange={(event) => patch({ ccliNumber: event.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="label" htmlFor="song-key">
+                    Key
+                  </label>
+                  <input
+                    id="song-key"
+                    className="input"
+                    value={draft.songKey}
+                    onChange={(event) => patch({ songKey: event.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="label" htmlFor="song-tempo">
+                    Tempo
+                  </label>
+                  <input
+                    id="song-tempo"
+                    className="input"
+                    value={draft.tempo}
+                    onChange={(event) => patch({ tempo: event.target.value })}
+                  />
+                </div>
+              </div>
+              <div className="col-span-2">
+                <label className="label" htmlFor="song-notes">
+                  Notes (not projected)
+                </label>
+                <textarea
+                  id="song-notes"
+                  className="input"
+                  rows={2}
+                  value={draft.notes}
+                  onChange={(event) => patch({ notes: event.target.value })}
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="mt-2 space-y-2 pb-6">
-            {draft.sections.map((section, index) => (
-              <SectionCard
-                key={section.id}
-                section={section}
-                index={index}
-                total={draft.sections.length}
-                dragging={dragIndex === index}
-                onChange={(changes) => {
-                  const sections = draft.sections.map((entry, i) =>
-                    i === index ? { ...entry, ...changes } : entry,
-                  );
-                  commit({ ...draft, sections });
-                }}
-                onRemove={() => commit(removeSection(draft, index))}
-                onMove={(direction) => commit(moveSection(draft, index, index + direction))}
-                onDragStart={() => setDragIndex(index)}
-                onDrop={() => {
-                  if (dragIndex === null) return;
-                  commit({
-                    ...draft,
-                    sections: moveItem(draft.sections, dragIndex, index),
-                  });
-                  setDragIndex(null);
-                }}
-              />
-            ))}
-            {draft.sections.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-surface-600 p-6 text-center text-xs text-content-muted">
-                Add a section above to start writing lyrics.
+            {song.isSample ? (
+              <p className="mt-3 rounded-lg border border-accent-500/30 bg-accent-500/5 px-3 py-2 text-[11px] text-accent-300">
+                This is sample content shipped with WorshipCastBGC. Edit or delete it freely.
               </p>
             ) : null}
           </div>
-        </div>
 
-        <div className="min-h-0 border-l border-surface-700 bg-surface-900/40">
-          <SongPreview
-            draft={previewDraft}
-            theme={theme}
-            onGoLive={() => void goLive()}
-            goLiveDisabled={live.isLive && live.sourceId !== songId}
-          />
+          <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-surface-850">
+            <SongPreview
+              draft={previewDraft}
+              theme={theme}
+              onGoLive={() => void goLive()}
+              goLiveDisabled={live.isLive && live.sourceId !== songId}
+            />
+          </div>
+
+          <div className="min-w-0 space-y-2 pb-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold">Lyric sections</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {SONG_SECTION_TYPES.map((option) => (
+                  <Button
+                    key={option.type}
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => commit(addSection(draft, option.type))}
+                  >
+                    <Plus size={12} /> {option.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-2 space-y-2">
+              {draft.sections.map((section, index) => (
+                <SectionCard
+                  key={section.id}
+                  section={section}
+                  index={index}
+                  total={draft.sections.length}
+                  dragging={dragIndex === index}
+                  onChange={(changes) => {
+                    const sections = draft.sections.map((entry, i) =>
+                      i === index ? { ...entry, ...changes } : entry,
+                    );
+                    commit({ ...draft, sections });
+                  }}
+                  onRemove={() => commit(removeSection(draft, index))}
+                  onMove={(direction) => commit(moveSection(draft, index, index + direction))}
+                  onDragStart={() => setDragIndex(index)}
+                  onDrop={() => {
+                    if (dragIndex === null) return;
+                    commit({
+                      ...draft,
+                      sections: moveItem(draft.sections, dragIndex, index),
+                    });
+                    setDragIndex(null);
+                  }}
+                />
+              ))}
+              {draft.sections.length === 0 ? (
+                <p className="rounded-lg border border-dashed border-white/10 p-6 text-center text-xs text-content-muted">
+                  Add a section above to start writing lyrics.
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -439,7 +443,7 @@ function SectionCard({
         event.preventDefault();
         onDrop();
       }}
-      className={`rounded-lg border border-surface-700 bg-surface-850 p-2.5 transition-opacity ${
+      className={`rounded-lg border border-white/[0.06] bg-surface-850 p-2.5 transition-opacity ${
         dragging ? 'opacity-50' : ''
       }`}
     >

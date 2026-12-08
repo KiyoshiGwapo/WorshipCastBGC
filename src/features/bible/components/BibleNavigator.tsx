@@ -27,7 +27,7 @@ export function BibleNavigator() {
   };
 
   return (
-    <div className="w-64 shrink-0 space-y-3 overflow-y-auto border-r border-surface-700 bg-surface-900 p-3">
+    <div className="w-64 shrink-0 space-y-3 overflow-y-auto border-r border-white/[0.06] bg-surface-900 p-3">
       <div>
         <label className="label" htmlFor="bible-translation">
           Translation
@@ -115,7 +115,7 @@ export function BibleNavigator() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-surface-700 bg-surface-850 p-2.5">
+      <div className="rounded-lg border border-white/[0.06] bg-surface-850 p-2.5">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold text-content-muted">
           <BookOpen size={12} /> Reading
         </p>

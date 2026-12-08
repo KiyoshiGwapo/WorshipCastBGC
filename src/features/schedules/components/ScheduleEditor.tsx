@@ -42,7 +42,7 @@ export function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex flex-wrap items-center gap-2 border-b border-surface-700 bg-surface-900/60 px-4 py-2.5">
+      <header className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] bg-surface-900/60 px-4 py-2.5">
         <CalendarDaysHeader schedule={schedule} />
         <div className="ml-auto flex items-center gap-1.5">
           <span className="text-[11px] text-content-faint">
@@ -70,7 +70,7 @@ export function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         {schedule.items.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-surface-600 p-8 text-center">
+          <div className="rounded-xl border border-dashed border-white/10 p-8 text-center">
             <p className="text-sm font-medium">This service is empty</p>
             <p className="mt-1 text-xs text-content-muted">
               Add songs, scripture readings, presentations and announcements in the order they will
@@ -205,7 +205,7 @@ export function ScheduleEditor({ schedule }: ScheduleEditorProps) {
         }}
       />
 
-      <p className="border-t border-surface-700 px-4 py-1.5 text-[11px] text-content-faint">
+      <p className="border-t border-white/[0.06] px-4 py-1.5 text-[11px] text-content-faint">
         {schedule.items.length} item{schedule.items.length === 1 ? '' : 's'} · drag rows to reorder
         · changes save automatically
       </p>

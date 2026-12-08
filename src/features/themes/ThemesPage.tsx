@@ -41,7 +41,7 @@ export function ThemesPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex flex-wrap items-center gap-2 border-b border-surface-700 bg-surface-900/60 px-4 py-2.5">
+      <header className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] bg-surface-900/60 px-4 py-2.5">
         <div>
           <h1 className="text-sm font-semibold">Themes</h1>
           <p className="text-[11px] text-content-faint">
@@ -88,8 +88,8 @@ export function ThemesPage() {
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <div className="flex w-60 shrink-0 flex-col border-r border-surface-700 bg-surface-900">
-          <p className="border-b border-surface-700 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-content-muted">
+        <div className="flex w-60 shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
+          <p className="border-b border-white/[0.06] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-content-muted">
             {store.themes.length} themes
           </p>
           <ul className="min-h-0 flex-1 overflow-y-auto p-2">
@@ -125,7 +125,7 @@ export function ThemesPage() {
             {readOnly ? <span className="badge badge-neutral">Built-in · read-only</span> : null}
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center p-4">
-            <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-surface-700 shadow-panel">
+            <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-white/[0.06] shadow-panel">
               <div className="aspect-video w-full">
                 <SlideStage slide={previewSlide} />
               </div>
@@ -133,7 +133,7 @@ export function ThemesPage() {
           </div>
 
           {selected ? (
-            <div className="flex items-center gap-2 border-t border-surface-700 bg-surface-900/70 px-4 py-2">
+            <div className="flex items-center gap-2 border-t border-white/[0.06] bg-surface-900/70 px-4 py-2">
               <label className="text-[11px] text-content-faint" htmlFor="theme-name">
                 Name
               </label>
@@ -161,7 +161,7 @@ export function ThemesPage() {
           ) : null}
         </div>
 
-        <div className="flex w-80 shrink-0 flex-col border-l border-surface-700 bg-surface-900">
+        <div className="flex w-80 shrink-0 flex-col border-l border-white/[0.06] bg-surface-900">
           <div className="panel-header">
             <p className="text-sm font-semibold">Appearance</p>
             {readOnly ? (
