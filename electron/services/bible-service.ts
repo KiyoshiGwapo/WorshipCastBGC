@@ -1,0 +1,274 @@
+import fs from 'node:fs';
+import type {
+  BibleBook,
+  BiblePassage,
+  BibleSearchQuery,
+  BibleSearchResult,
+  BibleTranslation,
+  BibleVerse,
+} from '../../shared/models';
+import { canonicalBookName, getBookPosition } from '../database/canonical-books';
+import type {
+  BibleDataset,
+  BibleRepository,
+  ImportBook,
+} from '../database/repositories/bible-repository';
+import { AppError } from '../utils/errors';
+import { createLogger } from '../utils/logger';
+
+const log = createLogger('bible');
+
+/**
+ * Offline scripture: queries plus dataset import.
+ *
+ * Supported import formats (JSON):
+ *  1. WorshipCastBGC format:
+ *     { "translation": "KJV", "name": "King James Version", "license": "Public domain",
+ *       "books": [{ "name": "Genesis", "chapters": [["verse one", "verse two"]] }] }
+ *  2. Simple book array (common public datasets):
+ *     [{ "abbrev": "gn", "name": "Genesis", "chapters": [["verse one"]] }]
+ *  3. Scrollmapper style:
+ *     { "translation": "KJV", "books": [{ "name": "Genesis",
+ *       "chapters": [{ "chapter": 1, "verses": [{ "verse": 1, "text": "..." }] }] }] }
+ */
+export class BibleService {
+  constructor(private readonly repository: BibleRepository) {}
+
+  translations(): BibleTranslation[] {
+    return this.repository.translations();
+  }
+
+  books(translation?: string): BibleBook[] {
+    const resolved = this.resolveTranslation(translation);
+    return this.repository.books(resolved);
+  }
+
+  chapters(book: string, translation?: string): number[] {
+    const resolved = this.resolveTranslation(translation);
+    return this.repository.chapters(book, resolved);
+  }
+
+  verses(book: string, chapter: number, translation?: string): BibleVerse[] {
+    const resolved = this.resolveTranslation(translation);
+    if (!Number.isInteger(chapter) || chapter < 1) {
+      throw new AppError('VALIDATION', 'Choose a valid chapter.');
+    }
+    return this.repository.verses(book, chapter, resolved);
+  }
+
+  passage(input: {
+    book: string;
+    chapter: number;
+    startVerse: number;
+    endVerse: number;
+    translation?: string;
+  }): BiblePassage {
+    const resolved = this.resolveTranslation(input.translation);
+    const passage = this.repository.passage({ ...input, translation: resolved });
+    if (!passage) {
+      throw new AppError('NOT_FOUND', 'That passage is not in the local Bible database.');
+    }
+    return passage;
+  }
+
+  search(query: BibleSearchQuery): BibleSearchResult {
+    const resolved = {
+      ...query,
+      translation: query.translation ?? this.resolveTranslation(undefined),
+    };
+    return this.repository.search(resolved);
+  }
+
+  /** Import a dataset from disk. Replaces an existing translation with the same code. */
+  importFromFile(filePath: string): { translation: string; verses: number; fileName: string } {
+    if (!fs.existsSync(filePath)) {
+      throw new AppError('IMPORT_INVALID', 'That Bible dataset file could not be found.');
+    }
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    } catch (error) {
+      log.error('Bible dataset is not valid JSON', error);
+      throw new AppError(
+        'IMPORT_INVALID',
+        'That file is not valid JSON, so it could not be imported.',
+      );
+    }
+
+    const dataset = parseBibleDataset(parsed);
+    const result = this.repository.importDataset(dataset);
+    log.info(`Imported ${result.verses} verses for ${dataset.translation}`);
+    return {
+      ...result,
+      translation: dataset.translation,
+      fileName: filePath.split(/[\\/]/).pop() ?? '',
+    };
+  }
+
+  removeTranslation(translation: string): void {
+    this.repository.removeTranslation(translation);
+  }
+
+  totalVerses(): number {
+    return this.repository.totalVerses();
+  }
+
+  parseReference(reference: string, translation?: string): BiblePassage | null {
+    return this.repository.parseReference(reference, this.resolveTranslation(translation));
+  }
+
+  /**
+   * Pick the translation to use. Falls back to the first available translation, and
+   * throws a clear message when no dataset has been imported yet.
+   */
+  resolveTranslation(requested?: string): string {
+    if (requested && requested.trim().length > 0) {
+      if (this.repository.hasTranslation(requested)) return requested;
+      const available = this.repository.translations();
+      if (available.length === 0) {
+        throw new AppError(
+          'NOT_FOUND',
+          'No Bible translation is installed yet. Import a KJV or WEB dataset from the Bible module.',
+        );
+      }
+      return available[0].id;
+    }
+
+    const available = this.repository.translations();
+    if (available.length === 0) {
+      throw new AppError(
+        'NOT_FOUND',
+        'No Bible translation is installed yet. Import a KJV or WEB dataset from the Bible module.',
+      );
+    }
+    return available[0].id;
+  }
+
+  hasAnyTranslation(): boolean {
+    return this.repository.translations().length > 0;
+  }
+}
+
+/** Parse any of the supported on-disk formats into the repository's dataset shape. */
+export function parseBibleDataset(raw: unknown): BibleDataset {
+  if (Array.isArray(raw)) {
+    const books = raw
+      .map((entry) => parseBookArrayEntry(entry))
+      .filter((book): book is ImportBook => book !== null);
+    if (books.length === 0) {
+      throw new AppError(
+        'IMPORT_INVALID',
+        'That file does not contain any recognizable Bible books.',
+      );
+    }
+    return { translation: 'KJV', name: 'King James Version', license: '', books };
+  }
+
+  if (!raw || typeof raw !== 'object') {
+    throw new AppError('IMPORT_INVALID', 'That file does not contain a Bible dataset.');
+  }
+
+  const record = raw as Record<string, unknown>;
+  const translation = firstString(
+    record.translation,
+    record.abbreviation,
+    record.abbrev,
+    record.id,
+  );
+  const name = firstString(record.name, record.title, record.translationName) || translation || '';
+  const license = firstString(record.license, record.copyright, record.rights) || '';
+
+  const rawBooks = Array.isArray(record.books) ? record.books : [];
+  const books = rawBooks
+    .map((entry) => parseBookObjectEntry(entry))
+    .filter((book): book is ImportBook => book !== null);
+
+  if (books.length === 0) {
+    throw new AppError(
+      'IMPORT_INVALID',
+      'That file does not contain any recognizable Bible books. Expected a "books" array.',
+    );
+  }
+
+  const code = (translation || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 8);
+  if (!code) {
+    throw new AppError(
+      'IMPORT_INVALID',
+      'The dataset does not declare a translation code (for example "KJV" or "WEB").',
+    );
+  }
+
+  return { translation: code, name: name || code, license, books };
+}
+
+function parseBookArrayEntry(entry: unknown): ImportBook | null {
+  if (!entry || typeof entry !== 'object') return null;
+  const record = entry as Record<string, unknown>;
+  const name = firstString(record.name, record.book, record.abbrev);
+  if (!name) return null;
+  const chapters = parseChapters(record.chapters);
+  if (!chapters) return null;
+  return { name: canonicalBookName(name), chapters };
+}
+
+function parseBookObjectEntry(entry: unknown): ImportBook | null {
+  if (!entry || typeof entry !== 'object') return null;
+  const record = entry as Record<string, unknown>;
+  const name = firstString(record.name, record.book);
+  if (!name) return null;
+
+  // Format 3: chapters are objects with a verses array.
+  if (Array.isArray(record.chapters) && record.chapters.every((c) => c && typeof c === 'object')) {
+    const chapters: string[][] = [];
+    for (const chapterEntry of record.chapters as Array<Record<string, unknown>>) {
+      const verses = Array.isArray(chapterEntry.verses) ? chapterEntry.verses : [];
+      const ordered: Array<{ verse: number; text: string }> = [];
+      verses.forEach((verseEntry, index) => {
+        if (typeof verseEntry === 'string') {
+          ordered.push({ verse: index + 1, text: verseEntry });
+          return;
+        }
+        if (verseEntry && typeof verseEntry === 'object') {
+          const verseRecord = verseEntry as Record<string, unknown>;
+          const verseNumber = Number(verseRecord.verse ?? index + 1);
+          const text = firstString(verseRecord.text);
+          if (text)
+            ordered.push({ verse: Number.isFinite(verseNumber) ? verseNumber : index + 1, text });
+        }
+      });
+      ordered.sort((a, b) => a.verse - b.verse);
+      chapters.push(ordered.map((item) => item.text));
+    }
+    if (chapters.length === 0) return null;
+    return { name: canonicalBookName(name), chapters };
+  }
+
+  const chapters = parseChapters(record.chapters);
+  if (!chapters) return null;
+  return { name: canonicalBookName(name), chapters };
+}
+
+function parseChapters(value: unknown): string[][] | null {
+  if (!Array.isArray(value)) return null;
+  const chapters: string[][] = [];
+  for (const chapter of value) {
+    if (!Array.isArray(chapter)) return null;
+    chapters.push(
+      chapter.map((verse) => (typeof verse === 'string' ? verse : String(verse ?? ''))),
+    );
+  }
+  return chapters.length > 0 ? chapters : null;
+}
+
+function firstString(...values: unknown[]): string {
+  for (const value of values) {
+    if (typeof value === 'string' && value.trim().length > 0) return value.trim();
+  }
+  return '';
+}
+
+/** Exported for the dataset builder script and tests. */
+export { getBookPosition };

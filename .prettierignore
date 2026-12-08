@@ -1,0 +1,8 @@
+node_modules
+dist
+out
+release
+coverage
+package-lock.json
+public/sample-data/bible/*.json
+*.md

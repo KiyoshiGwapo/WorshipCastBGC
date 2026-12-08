@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#05070d" />
+    <title>Remote Control · WorshipCastBGC</title>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./remote.css" />
+  </head>
+  <body class="remote">
+    <header class="remote-top">
+      <div class="remote-brand">
+        <span class="remote-mark" aria-hidden="true">WC</span>
+        <div>
+          <p class="remote-church">WorshipCastBGC</p>
+          <p class="remote-role">Remote control</p>
+        </div>
+      </div>
+      <span id="status" class="status">Connecting…</span>
+    </header>
+
+    <main class="remote-main">
+      <div class="remote-source">
+        <p id="source-title" class="remote-source-title">No content loaded</p>
+        <p id="slide-count" class="remote-source-meta">Waiting for the operator…</p>
+      </div>
+
+      <section class="remote-previews" aria-label="Current and next slide">
+        <div class="remote-preview">
+          <p class="remote-label">Now</p>
+          <div class="remote-surface" id="current-surface">
+            <p id="current-text">—</p>
+          </div>
+        </div>
+        <div class="remote-preview">
+          <p class="remote-label">Next</p>
+          <div class="remote-surface is-next" id="next-surface">
+            <p id="next-text">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="remote-nav" aria-label="Slide navigation">
+        <button id="prev" class="remote-nav-btn" type="button">
+          <span class="remote-nav-arrow" aria-hidden="true">‹</span>
+          <span>Previous</span>
+        </button>
+        <button id="next" class="remote-nav-btn is-primary" type="button">
+          <span>Next</span>
+          <span class="remote-nav-arrow" aria-hidden="true">›</span>
+        </button>
+      </section>
+
+      <section class="remote-transport" aria-label="Output controls">
+        <button id="black" class="remote-chip" type="button">Black screen</button>
+        <button id="clear" class="remote-chip" type="button">Clear text</button>
+        <button id="restore" class="remote-chip is-accent" type="button">Restore</button>
+        <button id="logo" class="remote-chip" type="button">Logo</button>
+        <button id="stop" class="remote-chip is-danger" type="button">Stop</button>
+      </section>
+
+      <section class="remote-slides" aria-label="All slides">
+        <div class="remote-slides-head">
+          <p class="remote-label">Slides</p>
+          <p id="slides-hint" class="remote-hint">Tap a slide to show it</p>
+        </div>
+        <ol id="slide-list" class="remote-slide-list"></ol>
+      </section>
+    </main>
+
+    <div id="toast" class="remote-toast" role="status" aria-live="polite"></div>
+
+    <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <h1 id="gate-title">Remote control locked</h1>
+        <p>Enter the access PIN shown on the operator computer to control the projector.</p>
+        <form id="gate-form" autocomplete="off">
+          <label class="visually-hidden" for="gate-pin">Access PIN</label>
+          <input
+            id="gate-pin"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="8"
+            autocomplete="one-time-code"
+            placeholder="••••"
+          />
+          <button id="gate-submit" type="submit">Unlock</button>
+        </form>
+        <p id="gate-message" class="gate-error" role="status"></p>
+        <p class="gate-footnote">
+          WorshipCastBGC → Remote Control shows the current PIN. Only devices on the same Wi-Fi can
+          connect.
+        </p>
+      </div>
+    </div>
+
+    <script src="./common.js"></script>
+    <script src="./remote.js"></script>
+  </body>
+</html>

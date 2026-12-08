@@ -1,0 +1,45 @@
+appId: org.worshipcast.bgc
+productName: WorshipCastBGC
+copyright: Copyright © 2026 WorshipCastBGC
+
+directories:
+  output: release
+  buildResources: build
+
+# Only compiled output is shipped. Source, tests and tooling stay out of the installer.
+files:
+  - out/**/*
+  - dist/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/{.eslintrc,.eslintrc.js,eslint.config.js}'
+
+# Native modules cannot run from inside the asar archive.
+asarUnpack:
+  - '**/node_modules/better-sqlite3/**'
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: WorshipCastBGC-Setup.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: WorshipCastBGC
+  # User data lives in %APPDATA%/WorshipCastBGC and is never removed on
+  # uninstall or upgrade unless the operator deletes it manually.
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+
+publish: null

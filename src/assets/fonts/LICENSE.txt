@@ -1,0 +1,16 @@
+Fonts bundled with WorshipCastBGC
+=================================
+
+Inter
+  Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Merriweather
+  Copyright 2016 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather)
+Oswald
+  Copyright 2016 The Oswald Project Authors (https://github.com/vernnobile/OswaldFont)
+
+All three families are licensed under the SIL Open Font License, Version 1.1.
+The full licence text is included in docs/ATTRIBUTION.md.
+
+These font files are bundled locally so the application never loads a font from
+the internet. Files were obtained from the @fontsource distribution of the
+original projects.

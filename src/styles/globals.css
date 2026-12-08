@@ -1,0 +1,169 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-surface-950 font-sans text-[15px] text-content antialiased;
+    margin: 0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #25395a transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-surface-600;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-surface-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-content;
+  }
+}
+
+@layer components {
+  /* Buttons ------------------------------------------------------------- */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors;
+    @apply disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply bg-accent-500 text-surface-950 hover:bg-accent-400 active:bg-accent-600;
+  }
+
+  .btn-secondary {
+    @apply border border-surface-600 bg-surface-750 text-content hover:border-surface-600 hover:bg-surface-700;
+  }
+
+  .btn-ghost {
+    @apply text-content-muted hover:bg-surface-800 hover:text-content;
+  }
+
+  .btn-danger {
+    @apply bg-live-600 text-white hover:bg-live-500;
+  }
+
+  .btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+
+  .btn-live {
+    @apply bg-live-500 text-white hover:bg-live-400;
+  }
+
+  /* Surfaces ------------------------------------------------------------ */
+  .card {
+    @apply rounded-xl border border-surface-700 bg-surface-850 shadow-panel;
+  }
+
+  .card-hover {
+    @apply transition-colors hover:border-surface-600 hover:bg-surface-800;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-surface-700 px-4 py-3;
+  }
+
+  /* Forms --------------------------------------------------------------- */
+  .label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-wider text-content-muted;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-surface-600 bg-surface-900 px-3 py-2 text-sm text-content placeholder:text-content-faint;
+    @apply focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500;
+  }
+
+  .input-sm {
+    @apply px-2 py-1 text-xs;
+  }
+
+  .checkbox {
+    @apply h-4 w-4 rounded border-surface-600 bg-surface-900 accent-accent-500;
+  }
+
+  .range {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-700 accent-accent-500;
+  }
+
+  /* Small pieces -------------------------------------------------------- */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium;
+  }
+
+  .badge-accent {
+    @apply bg-accent-500/15 text-accent-300;
+  }
+
+  .badge-neutral {
+    @apply bg-surface-700 text-content-muted;
+  }
+
+  .badge-live {
+    @apply bg-live-500/20 text-live-400;
+  }
+
+  .badge-ok {
+    @apply bg-ok-500/15 text-ok-400;
+  }
+
+  .badge-warn {
+    @apply bg-amber-500/15 text-amber-300;
+  }
+
+  .kbd {
+    @apply rounded border border-surface-600 bg-surface-800 px-1.5 py-0.5 font-mono text-[11px] text-content-muted;
+  }
+
+  .divider {
+    @apply h-px w-full bg-surface-700;
+  }
+
+  .nav-item {
+    @apply flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-content-muted transition-colors;
+    @apply hover:bg-surface-800 hover:text-content;
+  }
+
+  .nav-item-active {
+    @apply bg-surface-750 text-content shadow-[inset_2px_0_0_0_theme(colors.accent.500)];
+  }
+
+  .slide-thumb {
+    @apply relative aspect-video w-full overflow-hidden rounded-md border border-surface-600 bg-black;
+  }
+}
+
+/* Utilities for long words in slide text editors */
+.break-anywhere {
+  overflow-wrap: anywhere;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
