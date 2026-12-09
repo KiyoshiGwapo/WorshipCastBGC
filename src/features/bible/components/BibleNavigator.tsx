@@ -17,6 +17,8 @@ export function BibleNavigator() {
   const chapter = useBibleStore((state) => state.chapter);
   const store = useBibleStore();
 
+  const selectedTranslation = translations.find((entry) => entry.id === translation);
+
   const oldTestament = books.slice(0, OT_BOOK_COUNT);
   const newTestament = books.slice(OT_BOOK_COUNT);
 
@@ -44,6 +46,12 @@ export function BibleNavigator() {
             </option>
           ))}
         </select>
+        {/* The licence comes from the imported JSON file. Showing it here makes it clear
+            which text is loaded and under what terms. */}
+        <p className="mt-1 text-[11px] leading-relaxed text-content-faint">
+          <span className="font-semibold text-content-muted">Licence:</span>{' '}
+          {selectedTranslation?.license || 'No licence text stored with this translation.'}
+        </p>
       </div>
 
       <div>
