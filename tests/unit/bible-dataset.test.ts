@@ -205,7 +205,8 @@ describe('operator-imported licensed translation', () => {
     expect(bible.verses('Genesis', 1, 'NVI')[0].text).toContain('Texto de prueba para Génesis');
     expect(bible.parseReference('Juan 1:1', 'NVI')?.book).toBe('John');
     expect(bible.parseReference('John 1:1', 'NVI')?.translation).toBe('NVI');
-    expect(bible.search({ text: 'prueba para Juan', translation: 'NVI' }).total).toBe(1);
+    // Words match in any order, so "Juan" also finds "1 Juan" and "2 Juan".
+    expect(bible.search({ text: 'prueba para Juan', translation: 'NVI' }).total).toBe(4);
   });
 
   it('takes the translation code from the file name for an array dataset', () => {

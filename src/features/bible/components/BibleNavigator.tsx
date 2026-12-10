@@ -1,5 +1,8 @@
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { BIBLE_TRANSLATION_KJV } from '@shared/constants';
 import { Button } from '@/components/common/Button';
+import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { useBibleStore } from '../store/bible-store';
 
 const OT_BOOK_COUNT = 39;
@@ -16,8 +19,11 @@ export function BibleNavigator() {
   const chapters = useBibleStore((state) => state.chapters);
   const chapter = useBibleStore((state) => state.chapter);
   const store = useBibleStore();
+  const [confirmRemove, setConfirmRemove] = useState(false);
 
   const selectedTranslation = translations.find((entry) => entry.id === translation);
+  // The bundled King James Version is protected, so an English Bible is always available.
+  const isBundledEnglish = selectedTranslation?.id === BIBLE_TRANSLATION_KJV;
 
   const oldTestament = books.slice(0, OT_BOOK_COUNT);
   const newTestament = books.slice(OT_BOOK_COUNT);
@@ -52,6 +58,22 @@ export function BibleNavigator() {
           <span className="font-semibold text-content-muted">Licence:</span>{' '}
           {selectedTranslation?.license || 'No licence text stored with this translation.'}
         </p>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="mt-1 w-full justify-start px-1 text-live-400"
+          icon={<Trash2 size={12} />}
+          onClick={() => setConfirmRemove(true)}
+          disabled={!selectedTranslation || isBundledEnglish}
+        >
+          Remove translation
+        </Button>
+        {isBundledEnglish && (
+          <p className="mt-1 text-[11px] leading-relaxed text-content-faint">
+            The King James Version is the built-in English Bible. It cannot be removed, so an
+            English translation is always available.
+          </p>
+        )}
       </div>
 
       <div>
@@ -143,6 +165,19 @@ export function BibleNavigator() {
           Reload chapter
         </Button>
       </div>
+
+      <ConfirmDialog
+        open={confirmRemove}
+        title="Remove translation"
+        message={`Remove ${selectedTranslation?.id ?? translation} — ${selectedTranslation?.name ?? translation} from this computer?`}
+        detail="The verses and the stored licence text for this translation are deleted. Other translations stay. You can import the file again later."
+        confirmLabel="Remove translation"
+        onCancel={() => setConfirmRemove(false)}
+        onConfirm={async () => {
+          if (selectedTranslation) await store.removeTranslation(selectedTranslation.id);
+          setConfirmRemove(false);
+        }}
+      />
     </div>
   );
 }

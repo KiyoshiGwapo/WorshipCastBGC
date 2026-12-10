@@ -217,6 +217,17 @@ describe('bible', () => {
     expect(result.verses[0].book).toBe('John');
   });
 
+  it('matches search words in any order', () => {
+    importSample();
+    const result = context.database.bible.search({ text: 'word beginning', translation: 'TST' });
+    expect(result.total).toBe(1);
+    expect(result.verses[0].text).toBe('In the beginning was the Word');
+    // A word that is not in the verse still excludes it.
+    expect(
+      context.database.bible.search({ text: 'word beginning psalms', translation: 'TST' }).total,
+    ).toBe(0);
+  });
+
   it('parses a "Book chapter:verse" reference', () => {
     importSample();
     const passage = context.database.bible.parseReference('John 1:2', 'TST');
@@ -235,6 +246,19 @@ describe('bible', () => {
     context.database.bible.removeTranslation('TST');
     expect(context.database.bible.hasTranslation('TST')).toBe(false);
     expect(context.database.bible.totalVerses()).toBe(0);
+  });
+
+  it('keeps the bundled English translation', () => {
+    context.database.bible.importDataset({
+      translation: 'KJV',
+      name: 'King James Version',
+      license: 'Public domain',
+      books: [{ name: 'John', chapters: [['In the beginning was the Word']] }],
+    });
+    expect(() => context.database.bible.removeTranslation('KJV')).toThrow(
+      /built-in English Bible/i,
+    );
+    expect(context.database.bible.hasTranslation('KJV')).toBe(true);
   });
 });
 
