@@ -13,6 +13,7 @@ import {
   getTestament,
   normalizeBookName,
 } from '../canonical-books';
+import { BIBLE_TRANSLATION_KJV } from '../../../shared/constants';
 import { likePattern, nowIso, type SqliteDatabase } from '../connection';
 
 export interface ImportBook {
@@ -154,8 +155,15 @@ export class BibleRepository {
       return { verses: [], total: 0, limit, offset };
     }
 
-    const clauses = ["text LIKE @q ESCAPE '\\'"];
-    const params: Record<string, unknown> = { q: likePattern(term) };
+    // Each word is matched on its own, so the words can come in any order:
+    // "God loved" finds "God so loved the world". The cap stops one query from
+    // building too many LIKE clauses.
+    const words = [...new Set(term.split(/\s+/).filter((word) => word.length > 0))].slice(0, 12);
+    const params: Record<string, unknown> = {};
+    const clauses = words.map((word, index) => {
+      params[`q${index}`] = likePattern(word);
+      return `text LIKE @q${index} ESCAPE '\\'`;
+    });
 
     if (query.translation) {
       clauses.push('translation = @translation');
@@ -257,7 +265,17 @@ export class BibleRepository {
     return { verses: importAll() };
   }
 
+  /**
+   * Remove one translation. The bundled King James Version stays, so the app always
+   * has an English Bible even when the operator removes everything else.
+   */
   removeTranslation(translation: string): void {
+    if (translation.trim().toUpperCase() === BIBLE_TRANSLATION_KJV) {
+      throw new AppError(
+        'VALIDATION',
+        'The King James Version is the built-in English Bible, so it cannot be removed. Import another English translation to use beside it.',
+      );
+    }
     this.db.transaction(() => {
       this.db.prepare('DELETE FROM bible_verses WHERE translation = ?').run(translation);
       this.db.prepare('DELETE FROM bible_translations WHERE id = ?').run(translation);

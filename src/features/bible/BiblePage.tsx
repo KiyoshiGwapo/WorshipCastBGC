@@ -149,7 +149,7 @@ export function BiblePage() {
                 />
                 <input
                   className="input input-sm w-56 pl-8"
-                  placeholder="Search words in scripture"
+                  placeholder="Search words (any order)"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                 />

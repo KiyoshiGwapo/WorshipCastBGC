@@ -36,6 +36,7 @@ interface BibleState {
   search: (text: string) => Promise<void>;
   clearSearch: () => void;
   importDataset: () => Promise<void>;
+  removeTranslation: (translation: string) => Promise<void>;
 }
 
 /**
@@ -155,6 +156,29 @@ export const useBibleStore = create<BibleState>((set, get) => ({
       await get().init();
     } catch (error) {
       toast.error(errorMessage(error, 'The Bible dataset could not be imported.'));
+    }
+  },
+
+  removeTranslation: async (translation) => {
+    try {
+      await api.bible.removeTranslation(translation);
+      // Clear the reading state first so no verse from the removed translation stays
+      // on screen if the next load fails. init() then picks another translation, or
+      // marks the module empty when this was the last one.
+      set({
+        translation: '',
+        books: [],
+        book: '',
+        chapters: [],
+        verses: [],
+        selection: null,
+        searchResult: null,
+        searchText: '',
+      });
+      await get().init();
+      toast.success(`Removed ${translation} from this computer.`);
+    } catch (error) {
+      toast.error(errorMessage(error, 'That translation could not be removed.'));
     }
   },
 }));
