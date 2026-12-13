@@ -100,7 +100,7 @@ async function bootstrap(): Promise<void> {
   const settings = new SettingsService(database.settings);
   const themes = new ThemeService(database.themes, settings);
   const songs = new SongService(database.songs);
-  const bible = new BibleService(database.bible);
+  const bible = new BibleService(database.bible, settings);
   const media = new MediaService(database.media, paths.mediaDirectory);
   const importExport = new ImportExportService(songs);
 

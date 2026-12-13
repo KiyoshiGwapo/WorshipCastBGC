@@ -95,7 +95,8 @@ export interface WorshipCastApi {
     }): Promise<BiblePassage | null>;
     search(query: BibleSearchQuery): Promise<BibleSearchResult>;
     importDataset(): Promise<BibleImportResult | null>;
-    removeTranslation(translation: string): Promise<void>;
+    /** Returns the translation that is the default after the removal. */
+    removeTranslation(translation: string): Promise<string>;
   };
   presentations: {
     list(): Promise<Presentation[]>;

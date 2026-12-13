@@ -228,6 +228,31 @@ describe('bible', () => {
     ).toBe(0);
   });
 
+  it('pages through search results with the limit and offset', () => {
+    importSample();
+    const first = context.database.bible.search({
+      text: 'beginning',
+      translation: 'TST',
+      limit: 1,
+    });
+    const second = context.database.bible.search({
+      text: 'beginning',
+      translation: 'TST',
+      limit: 1,
+      offset: 1,
+    });
+
+    // The total stays the same on every page; only the verses change.
+    expect(first.total).toBe(2);
+    expect(second.total).toBe(2);
+    expect(first.limit).toBe(1);
+    expect(second.offset).toBe(1);
+    expect(first.verses).toHaveLength(1);
+    expect(second.verses).toHaveLength(1);
+    expect(second.verses[0].id).not.toBe(first.verses[0].id);
+    expect(second.verses[0].verse).toBe(first.verses[0].verse + 1);
+  });
+
   it('parses a "Book chapter:verse" reference', () => {
     importSample();
     const passage = context.database.bible.parseReference('John 1:2', 'TST');

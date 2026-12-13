@@ -48,7 +48,9 @@ export function registerBibleHandlers(context: AppContext): void {
     };
   });
 
-  handleIpc(IPC.bible.removeTranslation, bibleTranslationSchema, (input) => {
-    bible.removeTranslation(input.translation);
-  });
+  // Returns the translation that is the default afterwards, so the operator can be
+  // told which one service items will use now.
+  handleIpc(IPC.bible.removeTranslation, bibleTranslationSchema, (input) =>
+    bible.removeTranslation(input.translation),
+  );
 }

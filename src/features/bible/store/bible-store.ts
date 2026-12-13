@@ -14,6 +14,9 @@ interface VerseSelection {
   end: number;
 }
 
+/** Verses per search page. The API returns the total, so paging stays accurate. */
+export const SEARCH_PAGE_SIZE = 50;
+
 interface BibleState {
   translations: BibleTranslation[];
   translation: string;
@@ -33,7 +36,8 @@ interface BibleState {
   selectBook: (book: string) => Promise<void>;
   selectChapter: (chapter: number) => Promise<void>;
   selectVerse: (verse: number, extend?: boolean) => void;
-  search: (text: string) => Promise<void>;
+  search: (text: string, offset?: number) => Promise<void>;
+  goToSearchPage: (offset: number) => Promise<void>;
   clearSearch: () => void;
   importDataset: () => Promise<void>;
   removeTranslation: (translation: string) => Promise<void>;
@@ -126,7 +130,7 @@ export const useBibleStore = create<BibleState>((set, get) => ({
     set({ selection: { start, end } });
   },
 
-  search: async (text) => {
+  search: async (text, offset = 0) => {
     const query = text.trim();
     if (query.length === 0) {
       set({ searchResult: null, searchText: '' });
@@ -137,13 +141,20 @@ export const useBibleStore = create<BibleState>((set, get) => ({
       const result = await api.bible.search({
         text: query,
         translation: get().translation,
-        limit: 50,
+        limit: SEARCH_PAGE_SIZE,
+        offset: Math.max(0, offset),
       });
       set({ searchResult: result, loading: false });
     } catch (error) {
       set({ loading: false });
       toast.error(errorMessage(error, 'The Bible search could not be completed.'));
     }
+  },
+
+  goToSearchPage: async (offset) => {
+    const { searchText, searchResult } = get();
+    if (!searchText || !searchResult) return;
+    await get().search(searchText, offset);
   },
 
   clearSearch: () => set({ searchResult: null, searchText: '' }),
@@ -161,7 +172,7 @@ export const useBibleStore = create<BibleState>((set, get) => ({
 
   removeTranslation: async (translation) => {
     try {
-      await api.bible.removeTranslation(translation);
+      const nextDefault = await api.bible.removeTranslation(translation);
       // Clear the reading state first so no verse from the removed translation stays
       // on screen if the next load fails. init() then picks another translation, or
       // marks the module empty when this was the last one.
@@ -176,7 +187,7 @@ export const useBibleStore = create<BibleState>((set, get) => ({
         searchText: '',
       });
       await get().init();
-      toast.success(`Removed ${translation} from this computer.`);
+      toast.success(`Removed ${translation}. The default Bible translation is now ${nextDefault}.`);
     } catch (error) {
       toast.error(errorMessage(error, 'That translation could not be removed.'));
     }

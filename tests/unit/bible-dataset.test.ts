@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BibleService, parseBibleDataset } from '../../electron/services/bible-service';
+import { SettingsService } from '../../electron/services/settings-service';
 import { AppError } from '../../electron/utils/errors';
 import { createTestDatabase, type TestDatabase } from '../helpers/database';
 
@@ -18,10 +19,12 @@ const FILES = ['kjv.json', 'rvr.json'];
 
 let context: TestDatabase;
 let bible: BibleService;
+let settings: SettingsService;
 
 beforeAll(() => {
   context = createTestDatabase();
-  bible = new BibleService(context.database.bible);
+  settings = new SettingsService(context.database.settings);
+  bible = new BibleService(context.database.bible, settings);
 });
 
 afterAll(() => {
@@ -228,5 +231,21 @@ describe('operator-imported licensed translation', () => {
     expect(() => bible.importFromFile(file)).toThrowError(/translation code/i);
     expect(bible.translations()).toHaveLength(4);
     expect(bible.translations().find((entry) => entry.id === 'KJV')?.verseCount).toBe(31102);
+  });
+
+  // This runs last in the file because it removes the licensed translation above.
+  it('moves the saved default translation when the default is removed', () => {
+    settings.update({ defaultBibleTranslation: 'NVI' });
+
+    expect(bible.removeTranslation('NVI')).toBe('KJV');
+    expect(settings.get().defaultBibleTranslation).toBe('KJV');
+    expect(bible.translations().map((entry) => entry.id)).not.toContain('NVI');
+  });
+
+  it('leaves the saved default alone when another translation is removed', () => {
+    settings.update({ defaultBibleTranslation: 'RVR' });
+
+    expect(bible.removeTranslation('LBLA')).toBe('RVR');
+    expect(settings.get().defaultBibleTranslation).toBe('RVR');
   });
 });

@@ -7,6 +7,7 @@ import type {
   BibleTranslation,
   BibleVerse,
 } from '../../shared/models';
+import { BIBLE_TRANSLATION_KJV } from '../../shared/constants';
 import { canonicalBookName, getBookPosition } from '../database/canonical-books';
 import type {
   BibleDataset,
@@ -15,6 +16,7 @@ import type {
 } from '../database/repositories/bible-repository';
 import { AppError } from '../utils/errors';
 import { createLogger } from '../utils/logger';
+import type { SettingsService } from './settings-service';
 
 const log = createLogger('bible');
 
@@ -36,7 +38,10 @@ const log = createLogger('bible');
  * never downloads or ships that text: the operator imports the file they licensed.
  */
 export class BibleService {
-  constructor(private readonly repository: BibleRepository) {}
+  constructor(
+    private readonly repository: BibleRepository,
+    private readonly settings: SettingsService,
+  ) {}
 
   translations(): BibleTranslation[] {
     return this.repository.translations();
@@ -112,8 +117,26 @@ export class BibleService {
     };
   }
 
-  removeTranslation(translation: string): void {
+  /**
+   * Remove a translation, then make sure the saved default still points at text that
+   * is installed. Without this a service item would go live in a different
+   * translation than the one the operator chose.
+   * Returns the translation code that is the default after the removal.
+   */
+  removeTranslation(translation: string): string {
     this.repository.removeTranslation(translation);
+
+    const installed = this.repository.translations();
+    const current = this.settings.get().defaultBibleTranslation;
+    if (installed.some((entry) => entry.id === current)) return current;
+
+    const next =
+      installed.find((entry) => entry.id === BIBLE_TRANSLATION_KJV)?.id ??
+      installed[0]?.id ??
+      BIBLE_TRANSLATION_KJV;
+    this.settings.update({ defaultBibleTranslation: next });
+    log.info(`Default Bible translation is now ${next}`);
+    return next;
   }
 
   totalVerses(): number {

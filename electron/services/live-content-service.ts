@@ -179,6 +179,14 @@ export class LiveContentService {
   /** Bible items store their reference in `detail`, e.g. "John 3:16-18". */
   private resolveBibleItem(item: ScheduleItem): LiveLoadPayload {
     const translation = this.deps.settings.get().defaultBibleTranslation;
+    // Never show a different translation than the saved default. A clear error is
+    // better than scripture on screen that the operator did not choose.
+    if (!this.deps.bible.translations().some((entry) => entry.id === translation)) {
+      throw new AppError(
+        'NOT_FOUND',
+        `The default Bible translation (${translation}) is not installed. Import it again, or choose another default translation in Settings.`,
+      );
+    }
     const passage = this.deps.bible.parseReference(item.detail, translation);
     if (!passage) {
       throw new AppError(
