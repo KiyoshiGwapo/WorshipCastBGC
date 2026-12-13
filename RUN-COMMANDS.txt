@@ -1,0 +1,134 @@
+=====================================================================
+ WorshipCastBGC - RUN COMMANDS (run, test, build, deploy)
+ Last updated: 2026-12-10
+=====================================================================
+ What it is: an offline-first Electron desktop app (projector + operator
+ + LAN stage monitor / phone remote). It runs on ONE Windows laptop.
+ "Deploying" = building the Windows installer and installing it there.
+
+ NOTE ABOUT DOCKER: this app is NOT deployable in Docker. It needs
+ Electron windows (projector, operator) and a real display. There is no
+ Dockerfile on purpose. Deploy = installer (section 5).
+
+---------------------------------------------------------------------
+ 0. REQUIREMENTS (developer machine)
+---------------------------------------------------------------------
+ - Windows 10/11 x64 (needed to build the installer)
+ - Node.js 20 or newer, npm, Git
+ - No internet needed to RUN the app. Internet only for "npm ci".
+
+---------------------------------------------------------------------
+ 1. FIRST-TIME SETUP
+---------------------------------------------------------------------
+   git clone https://github.com/KiyoshiGwapo/WorshipCastBGC.git
+   cd WorshipCastBGC
+   npm ci
+
+ Optional settings (everything has a default, no .env required):
+   copy .env.example .env
+     WC_NETWORK_PORT=5588      LAN server port
+     WC_DEV_SERVER_PORT=5173   Vite dev port
+     WC_LOG_LEVEL=info         error | warn | info | debug
+     WC_DATA_DIR=              override the database folder
+
+---------------------------------------------------------------------
+ 2. RUN IN DEVELOPMENT
+---------------------------------------------------------------------
+   npm run dev          Vite + Electron together (hot reload)
+   npm run start        run the compiled app (after npm run build)
+
+ LAN pages while the app runs (enable in Settings -> Network):
+   http://<laptop-ip>:5588/          landing page
+   http://<laptop-ip>:5588/stage     stage monitor (read-only)
+   http://<laptop-ip>:5588/remote    phone remote control
+ Default PIN: 4821  -> CHANGE IT in Settings -> Network.
+
+---------------------------------------------------------------------
+ 3. CHECKS BEFORE EVERY RELEASE
+---------------------------------------------------------------------
+   npm run typecheck    TypeScript (3 projects)
+   npm run lint         ESLint, zero warnings allowed
+   npm run format:check Prettier
+   npm test             Vitest unit + server tests
+   npm run test:e2e     Playwright tests of the LAN pages
+   npm audit --omit=dev security advisories of dependencies
+
+ Run "npm run rebuild:node" first if tests say "invalid ELF header" or
+ "NODE_MODULE_VERSION" (native better-sqlite3 built for Electron).
+
+---------------------------------------------------------------------
+ 4. BUILD
+---------------------------------------------------------------------
+   npm run build        typecheck + renderer (dist/) + main (out/)
+   npm run clean        delete dist, out, release, coverage
+
+---------------------------------------------------------------------
+ 5. DEPLOY = BUILD THE INSTALLER AND INSTALL ON THE CHURCH LAPTOP
+---------------------------------------------------------------------
+ On the developer machine:
+   npm ci
+   npm run build:win
+ Result: release\WorshipCastBGC-Setup.exe  (unsigned, x64, ~40-60 MB)
+ Afterwards run:  npm run rebuild:node   (so npm test works again)
+
+ On the church laptop (no internet, no Node.js needed):
+   1. Copy WorshipCastBGC-Setup.exe by USB.
+   2. Run it. SmartScreen warning: More info -> Run anyway.
+   3. Keep the default folder (%LOCALAPPDATA%\Programs\WorshipCastBGC).
+   4. First launch installs Bibles (KJV, RVR), themes, sample content.
+   5. Settings -> Network: enable the LAN server, change the PIN.
+   6. Windows firewall prompt: allow PRIVATE networks only.
+   7. Settings -> Displays: pick the projector display, press F5 for
+      full screen. Win+P -> Extend so the projector is a 2nd desktop.
+
+ UPDATE: run the new Setup.exe over the old one. Data is kept,
+ migrations run automatically. There is no auto-update.
+
+ UNINSTALL: keeps %APPDATA%\WorshipCastBGC. Delete it by hand only to
+ erase everything.
+
+---------------------------------------------------------------------
+ 6. DATA, BACKUP AND RESTORE
+---------------------------------------------------------------------
+ Data folder:  %APPDATA%\WorshipCastBGC
+   worshipcast.db   SQLite database
+   media\           images/videos
+   backups\         backup folders
+   logs\            app log
+ In the app: Backups page -> Create backup / Restore / Export to USB.
+ Manual copy: close the app, copy the whole data folder.
+
+---------------------------------------------------------------------
+ 7. USEFUL CLI EXTRAS
+---------------------------------------------------------------------
+   node scripts/generate-icon.mjs          rebuild build\icon.ico
+   npm run bible:convert -- <in> <out> [CODE]   convert a Bible dataset
+   npm run format                          auto-format the code
+
+---------------------------------------------------------------------
+ 8. GIT (push to GitHub)
+---------------------------------------------------------------------
+   git status
+   git add -A
+   git commit -m "Describe the change"
+   git push origin main
+
+---------------------------------------------------------------------
+ 9. TROUBLESHOOTING QUICK LIST
+---------------------------------------------------------------------
+ - Phone cannot connect: same Wi-Fi? LAN server enabled? Firewall
+   allows private networks? Use the IP shown in Settings -> Network.
+ - "Port 5588 is already in use": change the port in Settings -> Network.
+ - invalid ELF header / NODE_MODULE_VERSION: npm run rebuild:node
+   (for tests) or npm run rebuild:electron (for npm run dev/start).
+ - Building on Linux/macOS is not supported (needs Windows + NSIS).
+ - More: docs\TROUBLESHOOTING.md, docs\INSTALLATION.md
+
+---------------------------------------------------------------------
+ 10. SECURITY REMINDERS
+---------------------------------------------------------------------
+ - Change the default PIN 4821.
+ - The LAN server is plain HTTP: use a private church Wi-Fi only,
+   never expose port 5588 to the internet.
+ - Never commit .env, certificates (.pfx) or passwords.
+ - Full notes: docs\SECURITY.md

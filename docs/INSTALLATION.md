@@ -1,5 +1,7 @@
 # Installation
 
+A one-page list of every run, test, build and deploy command is in `RUN-COMMANDS.txt` at the repository root.
+
 Two audiences: the volunteer installing the app on the church laptop, and the developer
 building the installer.
 
