@@ -83,12 +83,49 @@ export const useBibleStore = create<BibleState>((set, get) => ({
   },
 
   selectTranslation: async (translation) => {
+    const { book: lastBook, chapter: lastChapter, selection: lastSelection } = get();
     set({ loading: true, translation, searchResult: null });
     try {
       const books = await api.bible.books(translation);
-      const book = books[0]?.book ?? '';
-      set({ books, book, loading: false });
-      if (book) await get().selectBook(book);
+      // Keep the open book when the new translation has it, so comparing the same
+      // verse in two translations does not start again at the first book.
+      const book = books.some((entry) => entry.book === lastBook)
+        ? lastBook
+        : (books[0]?.book ?? '');
+      if (!book) {
+        set({
+          books: [],
+          book: '',
+          chapters: [],
+          chapter: 1,
+          verses: [],
+          selection: null,
+          loading: false,
+        });
+        return;
+      }
+      if (book !== lastBook) {
+        set({ books, book, loading: false });
+        await get().selectBook(book);
+        return;
+      }
+
+      // Chapter numbers are the same across translations, so the open chapter stays.
+      const chapters = await api.bible.chapters(book, translation);
+      const chapter = chapters.includes(lastChapter) ? lastChapter : (chapters[0] ?? 1);
+      set({ books, chapters, chapter, verses: [], selection: null, loading: false });
+      await get().selectChapter(chapter);
+
+      // Verse numbers usually match too, so the same verses stay selected. When the
+      // chapter numbers the verses differently, the passage starts unselected.
+      const verseNumbers = new Set(get().verses.map((verse) => verse.verse));
+      if (
+        lastSelection &&
+        verseNumbers.has(lastSelection.start) &&
+        verseNumbers.has(lastSelection.end)
+      ) {
+        set({ selection: { start: lastSelection.start, end: lastSelection.end } });
+      }
     } catch (error) {
       set({ loading: false });
       toast.error(errorMessage(error, 'That translation could not be loaded.'));
