@@ -76,4 +76,14 @@ describe('schedule Bible items', () => {
     expect(resolved.error).toMatch(/not installed/i);
     expect(resolved.error).toMatch(/Settings/);
   });
+
+  it('reports a reference that the local Bible does not have', () => {
+    settings.update({ defaultBibleTranslation: 'KJV' });
+
+    const resolved = content.resolveScheduleItem(bibleItem('Hesitations 3:16'));
+
+    expect(resolved.payload).toBeNull();
+    expect(resolved.error).toMatch(/Hesitations 3:16/);
+    expect(resolved.error).toMatch(/could not be found/i);
+  });
 });

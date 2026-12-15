@@ -29,6 +29,7 @@ export function AddItemModal({ open, onClose, onAdd }: AddItemModalProps) {
   const [presentations, setPresentations] = useState<Presentation[]>([]);
   const [media, setMedia] = useState<MediaAsset[]>([]);
   const [reference, setReference] = useState('John 3:16');
+  const [checkingPassage, setCheckingPassage] = useState(false);
   const [announcementTitle, setAnnouncementTitle] = useState('Welcome');
   const [announcementText, setAnnouncementText] = useState('');
 
@@ -46,6 +47,32 @@ export function AddItemModal({ open, onClose, onAdd }: AddItemModalProps) {
   const add = (item: Omit<ScheduleItem, 'id'>) => {
     onAdd(item);
     onClose();
+  };
+
+  /**
+   * Check the passage before it goes into the plan. A reference that cannot be
+   * read fails now, while the operator can fix it, instead of during the service.
+   */
+  const addPassage = async () => {
+    const text = reference.trim();
+    if (!text) {
+      toast.error('Type a passage reference first, for example John 3:16.');
+      return;
+    }
+    const item = { type: 'bible', refId: null, title: text, detail: text, note: '' } as const;
+    setCheckingPassage(true);
+    try {
+      const resolved = await api.schedules.resolveItem({ ...item, id: 'new-item' });
+      if (resolved.error) {
+        toast.error(resolved.error);
+        return;
+      }
+      add(item);
+    } catch (error) {
+      toast.error(errorMessage(error, 'That passage could not be checked.'));
+    } finally {
+      setCheckingPassage(false);
+    }
   };
 
   return (
@@ -138,23 +165,12 @@ export function AddItemModal({ open, onClose, onAdd }: AddItemModalProps) {
               placeholder="e.g. John 3:16-18 or Psalm 23"
             />
             <p className="mt-1 text-[11px] text-content-faint">
-              Use the default translation from Settings. The passage is resolved when it is taken
-              live.
+              Use the default translation from Settings. The reference is checked against the local
+              Bible before it is added.
             </p>
           </div>
-          <Button
-            variant="primary"
-            onClick={() =>
-              add({
-                type: 'bible',
-                refId: null,
-                title: reference,
-                detail: reference,
-                note: '',
-              })
-            }
-          >
-            Add passage
+          <Button variant="primary" onClick={() => void addPassage()} disabled={checkingPassage}>
+            {checkingPassage ? 'Checking…' : 'Add passage'}
           </Button>
         </div>
       ) : null}
