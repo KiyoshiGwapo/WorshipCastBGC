@@ -1,0 +1,255 @@
+/*
+ * Shared styling for the LAN pages served by WorshipCastBGC (landing, stage + remote).
+ * No web fonts and no external CSS: every device on the church Wi-Fi must be able to
+ * load these pages with the internet disconnected.
+ *
+ * The tokens below mirror tailwind.config.ts in the desktop app: deep plum with gold actions.
+ */
+
+:root {
+  --bg: #170f20;
+  --bg-soft: #1f152b;
+  --panel: #2a1d3a;
+  --panel-strong: #37274b;
+  --line: rgba(255, 255, 255, 0.18);
+  --line-soft: rgba(255, 255, 255, 0.1);
+  --text: #f9f5fd;
+  --muted: #d2c6e0;
+  --faint: #b5a5c9;
+  --accent: #f5b930;
+  --accent-bright: #fbcb55;
+  --accent-ink: #23142f;
+  --accent-soft: rgba(251, 203, 85, 0.14);
+  --live: #d92d3c;
+  --live-text: #ffb3b9;
+  --amber: #f59e0b;
+  --radius: 14px;
+  --tap: 56px;
+  --font:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent-bright);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Status chip ------------------------------------------------------------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--panel-strong);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.status.is-online {
+  border-color: rgba(251, 203, 85, 0.35);
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.status.is-online::before {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px rgba(251, 203, 85, 0.8);
+}
+
+.status.is-offline {
+  border-color: rgba(255, 138, 147, 0.35);
+  color: var(--live-text);
+  background: rgba(255, 138, 147, 0.12);
+}
+
+.status.is-offline::before {
+  background: var(--live);
+}
+
+/* Auth gate --------------------------------------------------------------- */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(23, 15, 32, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.gate.is-open {
+  display: flex;
+}
+
+.gate-card {
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
+  text-align: center;
+}
+
+.gate-card h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.gate-card p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.gate-card input {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 1.6rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-card input:focus {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 1px;
+}
+
+.gate-card button {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.gate-card button:disabled {
+  opacity: 0.5;
+}
+
+.gate-error {
+  min-height: 1.2rem;
+  margin-top: 0.6rem;
+  color: var(--live-text);
+  font-size: 0.8rem;
+}
+
+.gate-footnote {
+  margin-top: 0.9rem;
+  color: var(--faint);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* The hidden attribute must win over component display rules. */
+[hidden] {
+  display: none !important;
+}
+
+/* Utility ----------------------------------------------------------------- */
+
+.card {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge.is-live {
+  background: rgba(255, 138, 147, 0.15);
+  color: var(--live-text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

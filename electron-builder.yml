@@ -1,0 +1,50 @@
+appId: org.worshipcast.bgc
+productName: WorshipCastBGC
+copyright: Copyright © 2026 WorshipCastBGC
+
+directories:
+  output: release
+  buildResources: build
+
+# Only compiled output is shipped. Source, tests and tooling stay out of the installer.
+files:
+  - out/**/*
+  - dist/**/*
+  - package.json
+  - '!**/*.map'
+  # better-sqlite3 brings its source and a binary for every system; Windows x64 needs one.
+  - '!**/node_modules/better-sqlite3/{deps,src}/**'
+  - '!**/node_modules/better-sqlite3/prebuilds/!(win32-x64.node)'
+  - '!**/{.eslintrc,.eslintrc.js,eslint.config.js}'
+
+# Native modules cannot run from inside the asar archive.
+# better-sqlite3 ships ready-made binaries that work in Node and in Electron.
+npmRebuild: false
+asarUnpack:
+  - '**/node_modules/better-sqlite3/**'
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: WorshipCastBGC-Setup.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: WorshipCastBGC
+  # User data lives in %APPDATA%/WorshipCastBGC and is never removed on
+  # uninstall or upgrade unless the operator deletes it manually.
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+
+publish: null

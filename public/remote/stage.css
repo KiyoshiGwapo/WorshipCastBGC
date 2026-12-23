@@ -1,0 +1,312 @@
+/* Stage confidence monitor: high contrast, large type, readable across a dark stage. */
+
+body.stage {
+  /* Flex (not grid) so the optional alert banner can disappear without shifting which
+     element gets the flexible row. */
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: #f5f7fa;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.stage-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(23, 15, 32, 0.92);
+}
+
+.stage-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.stage-mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.stage-church {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.stage-role {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stage-source {
+  min-width: 0;
+  flex: 1;
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-soft);
+}
+
+.stage-source-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--faint);
+}
+
+.stage-source-title {
+  overflow: hidden;
+  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.stage-clock-time {
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stage-clock-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stage-counter {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-soft);
+}
+
+.stage-counter-value {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stage-counter-label {
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+/* Alert banner ------------------------------------------------------------ */
+
+.stage-banner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--amber);
+  color: #241a00;
+}
+
+.stage-banner[hidden] {
+  display: none;
+}
+
+.stage-banner-icon {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  font-weight: 800;
+}
+
+.stage-banner-text {
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+  font-weight: 700;
+}
+
+/* Panels ------------------------------------------------------------------ */
+
+.stage-main {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0.9rem;
+  min-height: 0;
+  padding: 0.9rem 1.25rem;
+}
+
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(55, 39, 75, 0.6), rgba(31, 21, 43, 0.85));
+}
+
+.stage-panel-now {
+  border-color: rgba(251, 203, 85, 0.28);
+  background: linear-gradient(180deg, rgba(251, 203, 85, 0.08), rgba(31, 21, 43, 0.9));
+}
+
+.stage-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.stage-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--faint);
+}
+
+/* Lyrics and their reference are centred together as one block. */
+.stage-now-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* `safe` keeps long passages scrollable instead of clipping the first line. */
+  justify-content: safe center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stage-lyrics::-webkit-scrollbar,
+.stage-next-text::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.stage-lyrics {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A stage monitor has no mouse: scrolling is for emergencies only, so keep the
+     track hidden instead of drawing a bar over the lyrics. */
+  scrollbar-width: none;
+  color: #ffffff;
+  font-size: clamp(1.75rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.stage-reference {
+  flex: 0 0 auto;
+  margin-top: 0.6rem;
+  color: var(--accent-bright);
+  font-size: clamp(0.75rem, 1.3vw, 1rem);
+  font-weight: 600;
+}
+
+.stage-reference:empty {
+  display: none;
+}
+
+.stage-next-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  color: rgba(249, 245, 253, 0.78);
+  font-size: clamp(1rem, 2.1vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.stage-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.7rem 1.25rem 0.9rem;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(23, 15, 32, 0.92);
+}
+
+.stage-notes {
+  min-width: 0;
+  flex: 1;
+}
+
+.stage-notes-text {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1.4vw, 0.98rem);
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.stage-foot-right {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.stage-foot-hint {
+  margin-top: 0.25rem;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+/* Portrait tablets get a stacked layout so lyrics stay large. -------------- */
+
+@media (max-width: 900px), (orientation: portrait) {
+  .stage-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .stage-top {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .stage-source {
+    order: 3;
+    width: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stage-meta {
+    margin-left: auto;
+  }
+}

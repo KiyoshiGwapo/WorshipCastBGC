@@ -1,0 +1,356 @@
+/* Phone-first remote control: big tap targets, one-hand reach, no hover dependency. */
+
+body.remote {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(251, 203, 85, 0.1), transparent 60%), var(--bg);
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.remote-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(23, 15, 32, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+.remote-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.remote-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.remote-church {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.remote-role {
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.remote-top .status {
+  margin-left: auto;
+}
+
+.remote-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem 0;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.remote-source {
+  min-width: 0;
+}
+
+.remote-source-title {
+  overflow: hidden;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-source-meta {
+  margin-top: 0.15rem;
+  color: var(--faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.remote-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--faint);
+}
+
+/* Previews ---------------------------------------------------------------- */
+
+.remote-previews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.remote-preview {
+  min-width: 0;
+}
+
+.remote-preview .remote-label {
+  margin-bottom: 0.3rem;
+}
+
+.remote-surface {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: #ffffff;
+  text-align: center;
+}
+
+.remote-surface.is-next {
+  border-color: var(--line-soft);
+  background: var(--bg-soft);
+  opacity: 0.92;
+}
+
+.remote-surface p {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: clamp(0.62rem, 2.6vw, 0.85rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.remote-surface.is-blank {
+  background: #000000;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+.remote-surface.is-blank p {
+  font-style: italic;
+}
+
+/* Navigation -------------------------------------------------------------- */
+
+.remote-nav {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 0.6rem;
+}
+
+.remote-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-strong);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition:
+    transform 0.08s ease,
+    background 0.15s ease;
+}
+
+.remote-nav-btn.is-primary {
+  border-color: transparent;
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: var(--accent-ink);
+}
+
+.remote-nav-btn:active {
+  transform: scale(0.985);
+}
+
+.remote-nav-btn:disabled {
+  opacity: 0.4;
+}
+
+.remote-nav-arrow {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* Transport --------------------------------------------------------------- */
+
+.remote-transport {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.remote-chip {
+  min-height: 3.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.remote-chip.is-active {
+  border-color: rgba(251, 203, 85, 0.5);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.remote-chip.is-accent {
+  border-color: rgba(251, 203, 85, 0.35);
+  color: var(--accent-bright);
+}
+
+.remote-chip.is-danger {
+  border-color: rgba(255, 138, 147, 0.3);
+  color: var(--live-text);
+}
+
+.remote-chip:active {
+  background: var(--panel-strong);
+}
+
+/* Slide list -------------------------------------------------------------- */
+
+.remote-slides {
+  padding-bottom: 0.5rem;
+}
+
+.remote-slides-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.remote-hint {
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+.remote-slide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.remote-slide-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: left;
+}
+
+.remote-slide-item.is-current {
+  border-color: rgba(251, 203, 85, 0.5);
+  background: var(--accent-soft);
+}
+
+.remote-slide-index {
+  flex-shrink: 0;
+  width: 1.5rem;
+  color: var(--faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.remote-slide-item.is-current .remote-slide-index {
+  color: var(--accent-bright);
+}
+
+.remote-slide-text {
+  overflow: hidden;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-slide-empty {
+  padding: 0.9rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--faint);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Toast ------------------------------------------------------------------- */
+
+.remote-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(55, 39, 75, 0.96);
+  color: var(--text);
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.5rem);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.remote-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 640px) {
+  .remote-main {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .remote-surface p {
+    font-size: 0.95rem;
+  }
+
+  .remote-chip {
+    font-size: 0.88rem;
+  }
+}
