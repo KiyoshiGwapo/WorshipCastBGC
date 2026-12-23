@@ -60,7 +60,7 @@ It compiles the main process first. The interface updates while you edit; after 
 | `npm run lint` | ESLint with zero warnings allowed |
 | `npm run format` / `format:check` | Prettier |
 | `npm run build:win` | Build everything and produce `release/WorshipCastBGC-Setup.exe` |
-| `node scripts/generate-icon.mjs` | Regenerate `build/icon.ico` and `build/icon.png` |
+| `node scripts/generate-icon.mjs` | Redraw the logo: `build/icon.ico`, `build/icon.png` and `src/assets/logo.svg` |
 | `node scripts/generate-backgrounds.mjs` | Redraw the ready-made slide backgrounds |
 
 ## Build the installer

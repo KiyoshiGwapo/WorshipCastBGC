@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Generate the Windows application icon.
+ * Generate the logo: a man kneeling in prayer in front of a golden light.
  *
- * A projector screen with three lyric lines on a deep plum tile: legible at 16 px,
- * still sharp at 256 px. Everything is drawn with plain arithmetic (no fonts, no
- * image libraries) so the icon can be regenerated on any machine from this script:
+ * It is drawn from the few shapes below with plain arithmetic (no fonts, no image
+ * libraries), so it can be regenerated on any machine from this script:
  *
  *   node scripts/generate-icon.mjs
  *
- * Output: build/icon.ico (PNG-compressed entries for 16, 32, 48 and 256 px).
+ * Output: build/icon.ico (PNG-compressed entries for 16, 32, 48 and 256 px),
+ * build/icon.png (512 px) and src/assets/logo.svg (shown in the app's menu).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,124 +16,169 @@ import zlib from 'node:zlib';
 
 const SIZES = [16, 32, 48, 256];
 const BUILD_DIR = path.join(process.cwd(), 'build');
+const LOGO_SVG = path.join(process.cwd(), 'src', 'assets', 'logo.svg');
 
-const COLORS = {
-  top: [87, 65, 112],
-  bottom: [31, 21, 43],
-  screenFill: [23, 15, 32],
-  text: [241, 245, 251],
+const COLORS = { top: '#574170', bottom: '#1f152b', light: '#f5b930', figure: '#23142f' };
+
+// Everything is measured on a 256 x 256 canvas.
+const TILE = { x: 8, y: 8, size: 240, radius: 52 };
+const LIGHT = { x: 128, y: 128, radius: 96 };
+const HEAD = { x: 143, y: 74, radius: 20 };
+/** The back, from the neck down to the seat: a start point, then cubic curves. */
+const BODY = {
+  start: [124, 94],
+  curves: [
+    [106, 96, 92, 115, 87, 142],
+    [83, 162, 80, 176, 86, 188],
+    [100, 192, 122, 192, 138, 186],
+    [134, 164, 138, 142, 140, 120],
+    [141, 104, 136, 94, 124, 94],
+  ],
 };
+/** Thigh, lower leg, and the arm with the hands raised in prayer. */
+const LIMBS = [
+  {
+    width: 27,
+    points: [
+      [106, 172],
+      [153, 186],
+    ],
+  },
+  {
+    width: 17,
+    points: [
+      [153, 191],
+      [78, 193],
+    ],
+  },
+  {
+    width: 15,
+    points: [
+      [128, 110],
+      [151, 136],
+      [172, 100],
+    ],
+  },
+];
 
 function hexToRgb(hex) {
-  return [
-    parseInt(hex.slice(1, 3), 16),
-    parseInt(hex.slice(3, 5), 16),
-    parseInt(hex.slice(5, 7), 16),
-  ];
+  return [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
 }
 
-const accent = hexToRgb('#f5b930');
+const RGB = Object.fromEntries(Object.entries(COLORS).map(([name, hex]) => [name, hexToRgb(hex)]));
 
-function mix(a, b, t) {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+function flattenBody() {
+  const points = [BODY.start];
+  let [x0, y0] = BODY.start;
+  for (const [x1, y1, x2, y2, x3, y3] of BODY.curves) {
+    for (let step = 1; step <= 24; step += 1) {
+      const t = step / 24;
+      const u = 1 - t;
+      points.push([
+        u ** 3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t ** 3 * x3,
+        u ** 3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t ** 3 * y3,
+      ]);
+    }
+    [x0, y0] = [x3, y3];
+  }
+  return points;
 }
 
-/** Signed distance to a rounded rectangle, used for analytic anti-aliasing. */
-function roundedRectDistance(x, y, left, top, width, height, radius) {
-  const cx = left + width / 2;
-  const cy = top + height / 2;
-  const dx = Math.abs(x - cx) - (width / 2 - radius);
-  const dy = Math.abs(y - cy) - (height / 2 - radius);
-  const outside = Math.hypot(Math.max(dx, 0), Math.max(dy, 0));
-  const inside = Math.min(Math.max(dx, dy), 0);
-  return outside + inside - radius;
+const BODY_POINTS = flattenBody();
+
+function insideTile(x, y) {
+  const half = TILE.size / 2;
+  const dx = Math.max(Math.abs(x - TILE.x - half) - (half - TILE.radius), 0);
+  const dy = Math.max(Math.abs(y - TILE.y - half) - (half - TILE.radius), 0);
+  return Math.hypot(dx, dy) <= TILE.radius;
 }
 
-function coverage(distance) {
-  // One-pixel wide smooth edge.
-  return Math.min(1, Math.max(0, 0.5 - distance));
+function insideCircle(x, y, circle) {
+  return Math.hypot(x - circle.x, y - circle.y) <= circle.radius;
+}
+
+function insidePolygon(x, y, points) {
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
+    const [xi, yi] = points[i];
+    const [xj, yj] = points[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function insideLimb(x, y, limb) {
+  return limb.points.slice(1).some(([bx, by], index) => {
+    const [ax, ay] = limb.points[index];
+    const [dx, dy] = [bx - ax, by - ay];
+    const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(x - ax - t * dx, y - ay - t * dy) <= limb.width / 2;
+  });
+}
+
+/** The colour at one point of the canvas, or null outside the tile. */
+function colorAt(x, y) {
+  if (!insideTile(x, y)) return null;
+  if (insideCircle(x, y, LIGHT)) {
+    const figure =
+      insideCircle(x, y, HEAD) ||
+      insidePolygon(x, y, BODY_POINTS) ||
+      LIMBS.some((limb) => insideLimb(x, y, limb));
+    return figure ? RGB.figure : RGB.light;
+  }
+  const t = (y - TILE.y) / TILE.size;
+  return RGB.top.map((value, channel) => value + (RGB.bottom[channel] - value) * t);
 }
 
 function render(size) {
   const pixels = Buffer.alloc(size * size * 4);
-  const unit = size / 256;
-
-  // Geometry in 256-space, scaled per size.
-  const tile = { x: 8 * unit, y: 8 * unit, w: 240 * unit, h: 240 * unit, r: 52 * unit };
-  const screen = { x: 44 * unit, y: 58 * unit, w: 168 * unit, h: 128 * unit, r: 14 * unit };
-  const stroke = Math.max(1.2, 9 * unit);
-
-  const bars = [
-    { x: 68, y: 86, w: 120, h: 13 },
-    { x: 68, y: 112, w: 96, h: 13 },
-    { x: 68, y: 138, w: 64, h: 13 },
-  ];
+  // Several samples in each pixel give smooth edges.
+  const samples = size <= 48 ? 12 : 5;
 
   for (let py = 0; py < size; py += 1) {
     for (let px = 0; px < size; px += 1) {
-      const x = px + 0.5;
-      const y = py + 0.5;
-      const offset = (py * size + px) * 4;
-
-      const tileDistance = roundedRectDistance(x, y, tile.x, tile.y, tile.w, tile.h, tile.r);
-      const tileAlpha = coverage(tileDistance);
-      if (tileAlpha <= 0) {
-        pixels[offset] = 0;
-        pixels[offset + 1] = 0;
-        pixels[offset + 2] = 0;
-        pixels[offset + 3] = 0;
-        continue;
-      }
-
-      // Vertical gradient background.
-      const t = Math.min(1, Math.max(0, y / size));
-      let color = mix(COLORS.top, COLORS.bottom, t);
-
-      // Screen: darker fill with an accent outline.
-      const screenDistance = roundedRectDistance(
-        x,
-        y,
-        screen.x,
-        screen.y,
-        screen.w,
-        screen.h,
-        screen.r,
-      );
-      const screenFill = coverage(screenDistance);
-      if (screenFill > 0) {
-        color = mix(color, COLORS.screenFill, screenFill);
-      }
-      const ring = coverage(Math.abs(screenDistance + stroke / 2) - stroke / 2);
-      if (ring > 0) {
-        color = mix(color, accent, ring);
-      }
-
-      // Lyric lines.
-      for (const bar of bars) {
-        const barDistance = roundedRectDistance(
-          x,
-          y,
-          bar.x * unit,
-          bar.y * unit,
-          bar.w * unit,
-          bar.h * unit,
-          (bar.h / 2) * unit,
-        );
-        const barAlpha = coverage(barDistance);
-        if (barAlpha > 0) {
-          const barColor = bar.w === 64 ? accent : COLORS.text;
-          color = mix(color, barColor, barAlpha);
+      const sum = [0, 0, 0];
+      let covered = 0;
+      for (let sy = 0; sy < samples; sy += 1) {
+        for (let sx = 0; sx < samples; sx += 1) {
+          const x = ((px + (sx + 0.5) / samples) * 256) / size;
+          const y = ((py + (sy + 0.5) / samples) * 256) / size;
+          const color = colorAt(x, y);
+          if (!color) continue;
+          covered += 1;
+          for (let channel = 0; channel < 3; channel += 1) sum[channel] += color[channel];
         }
       }
-
-      pixels[offset] = Math.round(color[0]);
-      pixels[offset + 1] = Math.round(color[1]);
-      pixels[offset + 2] = Math.round(color[2]);
-      pixels[offset + 3] = Math.round(tileAlpha * 255);
+      if (covered === 0) continue;
+      const offset = (py * size + px) * 4;
+      for (let channel = 0; channel < 3; channel += 1) {
+        pixels[offset + channel] = Math.round(sum[channel] / covered);
+      }
+      pixels[offset + 3] = Math.round((covered / samples ** 2) * 255);
     }
   }
 
   return pixels;
+}
+
+function renderSvg() {
+  const limbs = LIMBS.map(
+    ({ width, points }) => `<polyline points="${points.join(' ')}" stroke-width="${width}"/>`,
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<!-- Made by scripts/generate-icon.mjs. Change it there. -->
+<linearGradient id="tile" x2="0" y2="1"><stop stop-color="${COLORS.top}"/><stop offset="1" stop-color="${COLORS.bottom}"/></linearGradient>
+<rect x="${TILE.x}" y="${TILE.y}" width="${TILE.size}" height="${TILE.size}" rx="${TILE.radius}" fill="url(#tile)"/>
+<circle cx="${LIGHT.x}" cy="${LIGHT.y}" r="${LIGHT.radius}" fill="${COLORS.light}"/>
+<g fill="${COLORS.figure}">
+<circle cx="${HEAD.x}" cy="${HEAD.y}" r="${HEAD.radius}"/>
+<path d="M${BODY.start.join(' ')}${BODY.curves.map((curve) => `C${curve.join(' ')}`).join('')}Z"/>
+</g>
+<g fill="none" stroke="${COLORS.figure}" stroke-linecap="round" stroke-linejoin="round">
+${limbs.join('\n')}
+</g>
+</svg>
+`;
 }
 
 function crc32(buffer) {
@@ -216,4 +261,7 @@ fs.writeFileSync(path.join(BUILD_DIR, 'icon.ico'), ico);
 fs.writeFileSync(path.join(BUILD_DIR, 'icon.png'), encodePng(512, render(512)));
 
 console.log(`Wrote build/icon.ico (${ico.length} bytes, sizes: ${SIZES.join(', ')})`);
+fs.writeFileSync(LOGO_SVG, renderSvg());
+
 console.log('Wrote build/icon.png (512px)');
+console.log('Wrote src/assets/logo.svg');

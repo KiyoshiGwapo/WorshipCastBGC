@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<!-- Made by scripts/generate-icon.mjs. Change it there. -->
+<linearGradient id="tile" x2="0" y2="1"><stop stop-color="#574170"/><stop offset="1" stop-color="#1f152b"/></linearGradient>
+<rect x="8" y="8" width="240" height="240" rx="52" fill="url(#tile)"/>
+<circle cx="128" cy="128" r="96" fill="#f5b930"/>
+<g fill="#23142f">
+<circle cx="143" cy="74" r="20"/>
+<path d="M124 94C106 96 92 115 87 142C83 162 80 176 86 188C100 192 122 192 138 186C134 164 138 142 140 120C141 104 136 94 124 94Z"/>
+</g>
+<g fill="none" stroke="#23142f" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="106,172 153,186" stroke-width="27"/>
+<polyline points="153,191 78,193" stroke-width="17"/>
+<polyline points="128,110 151,136 172,100" stroke-width="15"/>
+</g>
+</svg>

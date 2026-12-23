@@ -17,6 +17,9 @@ Defined in `tailwind.config.ts` and repeated in `public/remote/base.css`. Change
 
 Each section keeps one colour on its Dashboard tile (`pane`) and its menu icon (`icon`): songs gold, Bible teal, presentations violet, media blue, services pink.
 
+## Logo
+A man kneeling in prayer in front of a golden light, on a plum tile. The shapes and colours are in `scripts/generate-icon.mjs`, which writes the Windows icon and the logo in the menu. Change it there, not in the image files.
+
 ## Rules
 - Text contrast is at least 4.5:1, and no text is smaller than 12 px.
 - Buttons are at least 40 px high, or 34 px for small ones.

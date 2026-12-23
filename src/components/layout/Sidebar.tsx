@@ -9,13 +9,13 @@ import {
   Music,
   Palette,
   PanelsTopLeft,
-  Projector,
   Settings,
   Smartphone,
   WifiOff,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { APP_NAME } from '@shared/constants';
+import logo from '@/assets/logo.svg';
 
 interface NavItem {
   to: string;
@@ -52,9 +52,8 @@ export function Sidebar() {
   return (
     <nav className="flex w-[252px] shrink-0 flex-col border-r border-white/[0.06] bg-surface-900">
       <div className="flex items-center gap-2.5 px-4 pb-4 pt-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-500 text-ink">
-          <Projector size={18} />
-        </div>
+        {/* Decorative: the app name is right beside it. */}
+        <img src={logo} alt="" className="h-11 w-11 shrink-0" />
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
             {APP_NAME}
