@@ -24,6 +24,8 @@ The church uses only the laptop and the projector (user, 2026-12-23). The phone 
 | `npm run build:win` | build `release/WorshipCastBGC-Setup.exe` |
 
 ## Must follow
+- While building or developing, temporary files go only in `Temporary Folders/` in the project (user, 2026-12-28). The npm scripts do this through `scripts/with-temp.mjs`; put your own scripts and test data there too.
+- Ask before opening the app, a visible browser or anything else on the user's screen (user, 2026-12-28).
 - Do not commit or push unless the user asks. The GitHub repository is public.
 - Never read `.env` files and never put secrets or personal data in the repository.
 - Never touch the real data folder `%APPDATA%\WorshipCastBGC`. Set `WC_DATA_DIR` to a temporary folder when you run the app.

@@ -33,7 +33,7 @@ export function registerSettingsHandlers(context: AppContext): void {
       context.windows.setProjectorDisplay(next.projectorDisplayId);
     }
 
-    if (patch.slideBackground) context.services.live.refreshBackground();
+    if (patch.slideBackground || patch.logoPath !== undefined) context.services.live.refreshLook();
 
     return next;
   });
@@ -42,7 +42,7 @@ export function registerSettingsHandlers(context: AppContext): void {
     const next = settings.reset();
     await context.network.restart();
     context.windows.setProjectorDisplay(next.projectorDisplayId);
-    context.services.live.refreshBackground();
+    context.services.live.refreshLook();
     return next;
   });
 }

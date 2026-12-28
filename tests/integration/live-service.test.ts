@@ -53,6 +53,21 @@ afterEach(() => {
 });
 
 describe('LiveService', () => {
+  it('carries the chosen logo to every screen and updates it at once', () => {
+    let logo: string | null = null;
+    const withLogo = new LiveService({
+      getThemeSettings: () => DEFAULT_THEME_SETTINGS,
+      mediaUrl: () => null,
+      showReferences: () => true,
+      stageAlerts: context.database.stageAlerts,
+      getBackground: () => null,
+      getLogo: () => logo,
+    });
+    expect(withLogo.getState().logoUrl).toBeNull();
+    logo = 'wcmedia://file/church.png';
+    expect(withLogo.refreshLook().logoUrl).toBe('wcmedia://file/church.png');
+  });
+
   it('starts idle', () => {
     const state = service.getState();
     expect(state.isLive).toBe(false);
@@ -193,7 +208,7 @@ describe('LiveService', () => {
     expect(service.load(payload()).background).toBeNull();
     service.next();
     background = { color: '#14532d', imageUrl: null, videoUrl: null, dim: 0 };
-    const state = service.refreshBackground();
+    const state = service.refreshLook();
     expect(state.background).toEqual(background);
     expect(state.index).toBe(1);
     expect(service.stop().background).toEqual(background);

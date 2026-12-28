@@ -18,7 +18,7 @@ Show songs, Bible passages, slides and media on the church projector from one la
 | Media library (images and videos) | built |
 | Service schedule, with a Next item button | built |
 | Themes for projected slides | built |
-| Projector output and live panel, with a chosen slide background | built |
+| Projector output and live panel, with a chosen slide background and church logo | built |
 | Stage monitor window | built |
 | Backups and restore, automatic on closing, with a USB reminder | built |
 | Phone remote and network stage page | built, off by default, not used by this church |

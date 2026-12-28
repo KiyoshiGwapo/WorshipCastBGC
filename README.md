@@ -11,13 +11,15 @@ connection required during a service.
 
 - **Songs** — verse/chorus/bridge sections, automatic slide pagination, keys, CCLI numbers,
   search, duplicating, JSON import and export.
-- **Scripture** — the King James Version ships with the app (31,102 verses), with fast
-  reference lookup (`John 3:16-18`), full-text search, and additional JSON translations can be
-  imported.
+- **Scripture** — the King James Version (English) and Reina-Valera 1909 (Spanish) ship with the
+  app, with fast reference lookup (`John 3:16-18`), full-text search, and more translations can
+  be imported from JSON files.
 - **Presentations and schedules** — build one-off slide decks or order a whole service from
   songs, passages, media and announcements. **Next item** goes through the service.
+- **PowerPoint import** — brings .pptx, .ppt, .ppsx and .pps files in as slide pictures. Needs
+  Microsoft PowerPoint on the laptop.
 - **Live output** — a second window on a projector or second screen, with themes (fonts,
-  colours, outline, backgrounds), black screen, clear text, logo, transitions and keyboard
+  colours, outline, backgrounds), black screen, clear text, a church logo you choose in Settings, transitions and keyboard
   shortcuts.
 - **Stage monitor** — `/stage` on the LAN shows the current and next slide, the operator's
   notes and messages, in large readable type with an automatic text fit.
@@ -32,6 +34,7 @@ connection required during a service.
 ## Requirements
 
 - Windows 10 or 11 (x64) for the installer.
+- Microsoft PowerPoint, only for importing PowerPoint files.
 - Node.js 22.12 or newer (developed on Node 24) and npm for development and building.
 - No internet connection is needed at runtime. The only network traffic is the LAN server
   this app starts itself.
@@ -39,7 +42,7 @@ connection required during a service.
 ## Quick start (development)
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -104,7 +107,7 @@ Uninstalling never deletes this folder, and installing a new version keeps it.
 ## LAN pages
 
 The app starts a local HTTP + WebSocket server (default port `5588`) only while it is
-running and only when enabled in **Settings → Network**. It is off by default: a laptop with a
+running and only when enabled in **Settings → Remote control & stage monitor**. It is off by default: a laptop with a
 projector does not need it.
 
 | Page | Address | Purpose |
@@ -121,6 +124,8 @@ minute; sessions last 12 hours.
 The server answers only same-origin requests, requires a session token for every API call and
 WebSocket, and refuses cross-origin writes.
 
+A guide to the remote is on the **Remote control** page in the app.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) — processes, data flow, why things are where they are.
@@ -128,6 +133,9 @@ WebSocket, and refuses cross-origin writes.
 - [Module guide](docs/MODULE_GUIDE.md) — what each folder and service owns.
 - [Installation](docs/INSTALLATION.md) — building the Windows installer and deploying it.
 - [Install and update guide (PDF)](docs/INSTALL-AND-UPDATE-GUIDE.pdf) — steps for the client laptop, first install and updates.
+- [Security](docs/SECURITY.md) — the security model and known weaknesses.
+- [Design](docs/DESIGN.md) — colours, logo and interface rules.
+- [Tasks](docs/TASKS.md) — what is open and what was done.
 - [Troubleshooting](docs/TROUBLESHOOTING.md) — the problems a church operator actually hits.
 - [Attribution](docs/ATTRIBUTION.md) — third-party libraries and the bundled Bible text.
 

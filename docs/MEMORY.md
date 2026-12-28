@@ -1,6 +1,10 @@
 # MEMORY
 
 ## Decisions
+- 2026-12-28: **The church logo is a picture from Media, chosen in Settings** (user approved). It travels in `LiveState.logoUrl`, like the background, because the projector window does not hear settings changes. Until one is chosen the Logo button is greyed out, on the laptop and the phone.
+- 2026-12-28: **Build and development temp files stay in the project**, in `Temporary Folders/` (user request). `scripts/with-temp.mjs` sets `TEMP` and `TMP` for the npm scripts. The installed app keeps the Windows temp folder. Running a tool directly with `npx` skips this.
+- 2026-12-28: **The TypeScript configs are ready for TypeScript 6** (user report: deprecation errors in the editor). The editor uses a newer TypeScript than the project installs. The paths are now relative without `baseUrl`, and the main process uses `nodenext`; its compiled output did not change. `ignoreDeprecations` was not used, because it only hides the problem until TypeScript 7.
+- 2026-12-28: **Prettier accepts both line endings** (`endOfLine: auto`). Git on Windows checks files out with CRLF, so `format:check` failed on every file.
 - 2026-12-28: **PowerPoint slides are imported as pictures made by the installed PowerPoint** (user request; the client's laptop has PowerPoint). A slide in the app holds one text and one picture, so only a picture keeps the original design. The words cannot be edited, and animations and videos do not play. Reading the words out of the file for laptops without PowerPoint was left out, because this client does not need it.
 - 2026-12-28: **Imported slides are always 1920x1080, with black bars for other shapes**, because the projector crops pictures to fill the screen.
 - 2026-12-28: **Third look: ocean slate and aqua, no purple** (user: "dont use purple or violet like that", "modern cool websites colors"; the assistant chose the colors). It replaces plum and gold. The logo keeps its golden light, on an ocean tile. The purple choices for projected slide backgrounds stay, because the operator picks those.
@@ -27,7 +31,7 @@
 
 - 2026-12-10: **No Docker deployment** (user asked for Docker, then chose "just add RUN-COMMANDS.txt"). The app is Electron (windows, display, IPC), so deployment is the Windows installer. Run/test/build/deploy steps are in `RUN-COMMANDS.txt` at the repo root.
 
-## Docs status (2026-12-23)
+## Docs status (2026-12-28)
 The full set is present. DATABASE.md is the file other projects call DATABASE_SETUP.md. Open questions for the user are marked `TODO (ask the user)` in PRD.md and RULES.md.
 
 ## Glossary

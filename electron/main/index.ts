@@ -122,6 +122,10 @@ async function bootstrap(): Promise<void> {
       resolveSlideBackground(settings.get().slideBackground, (fileName) =>
         media.exists(fileName) ? media.url(fileName) : null,
       ),
+    getLogo: () => {
+      const { logoPath } = settings.get();
+      return logoPath && media.exists(logoPath) ? media.url(logoPath) : null;
+    },
   });
 
   const liveContent = new LiveContentService({

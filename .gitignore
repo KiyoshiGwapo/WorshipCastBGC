@@ -5,6 +5,7 @@ release/
 coverage/
 playwright-report/
 test-results/
+Temporary Folders/
 .pwlibs/
 *.log
 .DS_Store

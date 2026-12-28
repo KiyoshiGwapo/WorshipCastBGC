@@ -21,6 +21,8 @@ export interface LiveServiceDependencies {
   stageAlerts: StageAlertRepository;
   /** The background the operator chose for every slide; null keeps the theme background. */
   getBackground: () => LiveBackground | null;
+  /** The logo picture chosen in Settings, or null. */
+  getLogo?: () => string | null;
 }
 
 type LiveListener = (state: LiveState) => void;
@@ -51,6 +53,7 @@ export class LiveService {
       stageMessage: activeAlert?.message ?? '',
       stageNotes: '',
       background: this.deps.getBackground(),
+      logoUrl: this.deps.getLogo?.() ?? null,
       service: null,
       updatedAt: new Date().toISOString(),
     };
@@ -191,9 +194,13 @@ export class LiveService {
     return this.emit();
   }
 
-  /** Show a newly chosen background at once, without leaving the current slide. */
-  refreshBackground(): LiveState {
-    this.state = { ...this.state, background: this.deps.getBackground() };
+  /** Show a newly chosen background or logo at once, without leaving the current slide. */
+  refreshLook(): LiveState {
+    this.state = {
+      ...this.state,
+      background: this.deps.getBackground(),
+      logoUrl: this.deps.getLogo?.() ?? null,
+    };
     return this.emit();
   }
 

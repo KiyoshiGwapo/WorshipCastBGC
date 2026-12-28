@@ -3,6 +3,7 @@ dist
 out
 release
 coverage
+Temporary Folders
 package-lock.json
 public/sample-data/bible/*.json
 *.md

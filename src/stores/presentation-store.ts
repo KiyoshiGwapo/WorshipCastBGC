@@ -16,6 +16,7 @@ export const EMPTY_LIVE_STATE: LiveState = {
   stageMessage: '',
   stageNotes: '',
   background: null,
+  logoUrl: null,
   service: null,
   updatedAt: new Date(0).toISOString(),
 };

@@ -18,6 +18,7 @@ Code imported by **both** processes. Must stay free of Node and DOM APIs.
 | `slides.ts` | Slide factory/normaliser and style clamping |
 | `slide-builder.ts` | Song/passage/presentation/media/announcement → `LiveSlide[]` |
 | `themes.ts` | Default theme settings, merge helper, built-in theme presets |
+| `backgrounds.ts` | The ready-made pictures and plain colours offered behind slides |
 | `realtime.ts` | WebSocket message shapes used by the LAN pages and the server |
 
 ## `electron/database/`
@@ -59,6 +60,10 @@ Process lifecycle and windows.
 - `security.ts` — per-window hardening (no navigation, no webviews, no permissions).
 - `media-protocol.ts` — the `wcmedia://` scheme, restricted to the media folder.
 - `display-manager.ts` — enumerating and labelling monitors.
+
+## `electron/utils/`
+
+Paths, file helpers, the logger, error types, file dialogs and picture sizes.
 
 ## `electron/ipc/`
 

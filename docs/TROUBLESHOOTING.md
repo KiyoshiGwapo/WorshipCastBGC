@@ -37,7 +37,7 @@ The app is the only writer. This normally means:
 ## The projector window is black or on the wrong screen
 
 - Press `F5` to toggle output.
-- **Settings → Displays**: pick the output display explicitly. If no second display is
+- **Settings → Projector output**: pick the output display explicitly. If no second display is
   detected, the projector opens in a window — drag it to the TV and press `F5`.
 - Windows must be in **Extend** mode (Win+P), not Duplicate.
 - If the projector shows the desktop after a cable reconnect, reopen it from the projector
@@ -45,7 +45,9 @@ The app is the only writer. This normally means:
 
 ## Scripture search finds nothing
 
-- Confirm the translation is installed: **Bible → Translations**. The KJV and RVR ship with the app
+- References are typed as `Book chapter:verse` (`John 3:16`, `1 John 4:8`, `John 3:16-18`).
+  Capital letters do not matter. Common short forms (`Gen`, `Ex`) and Spanish book names work.
+- Confirm the translation is installed: look at the translation list on the **Bible** page. The KJV and RVR ship with the app
   and are imported on first launch; if the import failed (for example a trimmed build without
   `public/sample-data/bible/kjv.json`), the log shows why. Import a JSON dataset from the same
   screen to recover.
@@ -54,16 +56,13 @@ The app is the only writer. This normally means:
 
 The NVI and NIV are copyrighted by Biblica, so the app does not include them and cannot
 download them. Import the JSON export of the copy your church is licensed to use
-(**Bible → Import**). See [ATTRIBUTION](ATTRIBUTION.md#importing-a-licensed-nvi-or-niv) for the
+(**Import** on the Bible page). See [ATTRIBUTION](ATTRIBUTION.md#importing-a-licensed-nvi-or-niv) for the
 file shape. If the import reports that the file has no translation code, add
 `"translation": "NVI"` to the file or name the file `nvi.json`.
-- References are parsed as `Book chapter:verse` (`John 3:16`, `1 John 4:8`,
-  `John 3:16-18`). Book names are case-insensitive but must be spelled out; abbreviations are
-  not supported.
 
 ## Phones cannot reach `/stage` or `/remote`
 
-1. Is the LAN server enabled and running? It is off by default. **Settings → Network** shows the address and a QR
+1. Is the LAN server enabled and running? It is off by default. **Settings → Remote control & stage monitor** shows the address and a QR
    code. `http://<ip>:5588/` on the laptop must load.
 2. Same network? Phones on guest Wi-Fi or a different VLAN cannot reach the laptop. Many
    church routers isolate wireless clients from each other ("AP isolation") — disable it for
@@ -78,7 +77,7 @@ file shape. If the import reports that the file has no translation code, add
 ## The remote says "Too many attempts"
 
 Eight wrong PINs lock that device out for one minute. Wait, then enter the PIN from
-**Settings → Network**. The PIN can be changed or regenerated there; regenerating signs every
+**Settings → Remote control & stage monitor**. The PIN can be changed or regenerated there; regenerating signs every
 device out.
 
 If the operator forgets the PIN, open Settings on the laptop — no reinstall is needed.
@@ -91,12 +90,12 @@ and **Reset settings**, which also creates a new PIN. Opening the remote in a ta
 stage monitor asks for the PIN too. This is intended.
 
 Early versions used the PIN `4821`. It is publicly known, so the app replaces it with a random
-one after the update; read the new PIN in **Settings → Network**.
+one after the update; read the new PIN in **Settings → Remote control & stage monitor**.
 
 ## The stage monitor text is too large or cut off
 
 The stage page fits lyrics to the panel automatically. If a single very long line still
-overflows, shorten the line or lower `maxLinesPerSlide` for that theme. Rotating the phone or
+overflows, shorten the line or lower **Lyric lines per slide** for that theme. Rotating the phone or
 resizing the window re-fits the text.
 
 ## A PowerPoint file does not import

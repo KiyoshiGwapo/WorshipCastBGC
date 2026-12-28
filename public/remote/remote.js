@@ -143,6 +143,7 @@
     els.black.classList.toggle('is-active', Boolean(state.isBlack));
     els.clear.classList.toggle('is-active', Boolean(state.isClear));
     els.logo.classList.toggle('is-active', Boolean(state.showLogo));
+    els.logo.disabled = !state.logoUrl;
 
     var signature =
       String(state.sourceId || '') +

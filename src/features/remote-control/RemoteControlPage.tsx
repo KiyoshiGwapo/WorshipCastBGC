@@ -201,22 +201,6 @@ export function RemoteControlPage() {
               </div>
             </section>
 
-            <section className="card p-4 text-caption text-content-muted">
-              <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold text-content">
-                <Smartphone size={14} /> How to connect
-              </h2>
-              <ol className="list-decimal space-y-1 pl-4">
-                <li>Join the phone to the same Wi-Fi network as this computer.</li>
-                <li>Scan the QR code, or type the remote address into the phone browser.</li>
-                <li>Enter the PIN shown above if prompted.</li>
-                <li>Use the buttons to change slides, black out or clear the screen.</li>
-              </ol>
-              <p className="mt-2 text-content-faint">
-                If the phone cannot connect, allow WorshipCastBGC through Windows Firewall for
-                private networks, and check that the router does not isolate clients.
-              </p>
-            </section>
-
             {!network?.qrCodeDataUrl && running ? (
               <p className="flex items-center gap-1.5 text-caption text-content-faint">
                 <QrCode size={12} /> A QR code appears once a network address is available.
@@ -224,8 +208,86 @@ export function RemoteControlPage() {
             ) : null}
           </div>
         </div>
+        <RemoteGuide />
       </div>
     </div>
+  );
+}
+
+const BUTTONS: ReadonlyArray<[string, string]> = [
+  ['Next slide', 'Shows the next slide.'],
+  ['Back', 'Shows the slide before.'],
+  ['Black screen', 'Turns the projector black.'],
+  ['Hide text', 'Hides the words and keeps the background.'],
+  ['Show slide', 'Brings the slide back after Black screen or Hide text.'],
+  ['Logo', 'Shows the church logo. Choose the picture in Settings first.'],
+  ['End slides', 'Takes the slides off the screen.'],
+];
+
+const PROBLEMS: ReadonlyArray<[string, string]> = [
+  [
+    'The phone cannot connect',
+    'Check that the server is running and the phone is on the same Wi-Fi, not mobile data or a guest network. Allow WorshipCastBGC through Windows Firewall for private networks.',
+  ],
+  ['The PIN is refused', 'After eight wrong tries, wait one minute. Use the PIN on this page.'],
+  [
+    'The phone asks for the PIN again',
+    'This happens after closing the tab, after 12 hours or after a new PIN. Enter the PIN again.',
+  ],
+  [
+    'The remote server does not start',
+    'Another program may be using the port. Change the port in Settings.',
+  ],
+];
+
+function RemoteGuide() {
+  return (
+    <section
+      aria-labelledby="remote-guide-title"
+      className="card mx-auto mt-4 max-w-5xl p-4 text-caption text-content-muted"
+    >
+      <h2
+        id="remote-guide-title"
+        className="flex items-center gap-2 text-sm font-semibold text-content"
+      >
+        <Smartphone size={14} /> Phone remote guide
+      </h2>
+      <div className="mt-3 grid gap-4 lg:grid-cols-3">
+        <div>
+          <h3 className="mb-1 font-semibold text-content">How to connect</h3>
+          <ol className="list-decimal space-y-1 pl-4">
+            <li>Press Start remote server on this page.</li>
+            <li>Join the phone to the same Wi-Fi as this computer.</li>
+            <li>Scan the QR code, or type the remote address into the phone browser.</li>
+            <li>Enter the PIN shown on this page.</li>
+            <li>Open a song, Bible passage or presentation here and press Go Live.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 className="mb-1 font-semibold text-content">Buttons on the phone</h3>
+          <dl className="space-y-1">
+            {BUTTONS.map(([name, use]) => (
+              <div key={name}>
+                <dt className="inline font-medium text-content">{name}: </dt>
+                <dd className="inline">{use}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-1">Tap a slide in the list to show that slide.</p>
+        </div>
+        <div>
+          <h3 className="mb-1 font-semibold text-content">If something is wrong</h3>
+          <dl className="space-y-2">
+            {PROBLEMS.map(([problem, fix]) => (
+              <div key={problem}>
+                <dt className="font-medium text-content">{problem}</dt>
+                <dd>{fix}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
   );
 }
 

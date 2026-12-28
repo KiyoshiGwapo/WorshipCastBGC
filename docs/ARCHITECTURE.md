@@ -107,6 +107,8 @@ image.
   `electron/main/security.ts`). A strict Content-Security-Policy (`default-src 'self'`, no
   inline scripts, `object-src 'none'`) is injected into the built `index.html` by
   `vite.config.ts`.
+- The PowerPoint import is the only feature that starts another program: Windows PowerShell
+  with a fixed script that drives the installed PowerPoint (see `docs/SECURITY.md`).
 - The preload exposes a hand-written, typed API (`shared/api.ts`) — no raw `ipcRenderer`.
 - Every IPC handler validates its payload with zod before touching a service.
 - `wcmedia://` is a privileged local scheme that only serves files inside the managed media

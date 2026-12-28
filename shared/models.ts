@@ -365,6 +365,8 @@ export interface LiveState {
   stageNotes: string;
   /** Null means the background of the theme. */
   background: LiveBackground | null;
+  /** The logo picture chosen in Settings; null when there is none. */
+  logoUrl: string | null;
   /** Null until an item from a service has been shown. */
   service: LiveServicePlace | null;
   updatedAt: string;

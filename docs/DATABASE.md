@@ -27,7 +27,7 @@ migration back and stops startup, so the schema is never half-applied.
 | 001 | `initial-schema` | `songs`, `bible_verses`, `presentations`, `schedules`, `media_assets`, `themes`, `settings`, `stage_alerts` |
 | 002 | `song-metadata` | `category`, `notes`, `song_key`, `tempo`, `theme_id`, `is_sample` |
 | 003 | `media-metadata` | `file_name`, `mime_type`, `size_bytes`, `width`, `height`, `category`, `updated_at`; drops the absolute `file_path` |
-| 004 | `bible-indexes` | `(translation, book, chapter, verse)` unique index, book lookup index |
+| 004 | `bible-indexes` | `bible_translations` table, `(translation, book, chapter, verse)` unique index, book lookup index |
 | 005 | `sample-flags` | `is_sample` on presentations and schedules |
 
 ### Tables

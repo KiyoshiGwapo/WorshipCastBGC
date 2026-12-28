@@ -44,7 +44,6 @@ export function RightPanel() {
     : projectorOn
       ? { label: 'On air', badge: 'badge-live', hint: 'Slides are on the projector' }
       : { label: 'Projector is off', badge: 'badge-warn', hint: 'Turn on the projector below' };
-  const logoUrl = settings?.logoPath ? api.media.toUrl(settings.logoPath, 'image') : null;
 
   return (
     <aside className="flex w-[344px] shrink-0 flex-col border-l border-white/[0.06] bg-surface-900">
@@ -81,7 +80,7 @@ export function RightPanel() {
                 isBlack={live.isBlack}
                 isClear={live.isClear}
                 showLogo={live.showLogo}
-                logoUrl={logoUrl}
+                logoUrl={live.logoUrl}
                 overlay={
                   !current ? (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center">
@@ -165,8 +164,8 @@ export function RightPanel() {
               icon={<ImageIcon size={14} />}
               onClick={() => void store.setLogo(!live.showLogo)}
               aria-pressed={live.showLogo}
-              title={logoUrl ? 'Show the church logo' : 'Choose a logo in Settings first'}
-              disabled={!logoUrl}
+              title={live.logoUrl ? 'Show the church logo' : 'Choose a logo in Settings first'}
+              disabled={!live.logoUrl}
             >
               Logo
             </Button>

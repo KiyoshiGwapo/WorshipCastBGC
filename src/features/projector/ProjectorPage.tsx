@@ -1,7 +1,5 @@
 import { SlideStage } from '@/components/common/SlideStage';
 import { useLiveStore } from '@/stores/presentation-store';
-import { useSettingsStore } from '@/stores/settings-store';
-import { api } from '@/services/api';
 
 /**
  * The congregation-facing output window.
@@ -11,9 +9,7 @@ import { api } from '@/services/api';
  */
 export function ProjectorPage() {
   const live = useLiveStore((state) => state.live);
-  const settings = useSettingsStore((state) => state.settings);
   const current = live.slides[live.index] ?? null;
-  const logoUrl = settings?.logoPath ? api.media.toUrl(settings.logoPath, 'image') : null;
 
   return (
     <div className="h-screen w-screen cursor-none overflow-hidden bg-black">
@@ -22,7 +18,7 @@ export function ProjectorPage() {
         isBlack={live.isBlack}
         isClear={live.isClear}
         showLogo={live.showLogo}
-        logoUrl={logoUrl}
+        logoUrl={live.logoUrl}
       />
     </div>
   );

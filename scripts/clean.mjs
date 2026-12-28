@@ -5,7 +5,15 @@
  */
 import { rm } from 'node:fs/promises';
 
-const targets = ['dist', 'out', 'release', 'coverage', 'playwright-report', 'test-results'];
+const targets = [
+  'dist',
+  'out',
+  'release',
+  'coverage',
+  'playwright-report',
+  'test-results',
+  'Temporary Folders',
+];
 
 for (const target of targets) {
   await rm(target, { recursive: true, force: true });

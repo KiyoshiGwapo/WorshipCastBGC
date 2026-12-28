@@ -72,6 +72,7 @@ test.beforeAll(async () => {
     showReferences: () => true,
     stageAlerts: context.database.stageAlerts,
     getBackground: () => null,
+    getLogo: () => 'wcmedia://file/logo.png',
   });
   server = new NetworkServer({
     live,
@@ -248,4 +249,29 @@ test('a second tab is asked for the PIN again', async ({ browser }) => {
   const second = await openPage(browser, '/remote');
   await expect(second.page.locator('#gate')).toBeVisible();
   await second.context.close();
+});
+
+test('every button on a phone-sized remote changes what is on screen', async ({ browser }) => {
+  const browserContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await browserContext.newPage();
+  await page.goto(`${BASE}/remote`);
+  await unlock(page);
+  await expect(page.locator('#source-title')).toHaveText('Amazing Grace');
+  await expect(page.locator('#logo')).toBeEnabled();
+
+  const press = async (selector: string, expected: Record<string, unknown>) => {
+    await page.click(selector);
+    await expect.poll(() => live.getState()).toMatchObject(expected);
+  };
+  await press('#next', { index: 1 });
+  await press('#prev', { index: 0 });
+  await press('#black', { isBlack: true });
+  await press('#clear', { isClear: true });
+  await press('#restore', { isBlack: false, isClear: false });
+  await press('#logo', { showLogo: true });
+  await press('#logo', { showLogo: false });
+  await press('.remote-slide-item[data-index="2"]', { index: 2 });
+  await press('#stop', { isLive: false });
+
+  await browserContext.close();
 });

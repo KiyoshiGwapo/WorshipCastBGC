@@ -1,6 +1,6 @@
 =====================================================================
  WorshipCastBGC - RUN COMMANDS (run, test, build, deploy)
- Last updated: 2026-12-23
+ Last updated: 2026-12-28
 =====================================================================
  What it is: an offline-first Electron desktop app (projector + operator
  + LAN stage monitor / phone remote). It runs on ONE Windows laptop.
@@ -37,11 +37,11 @@
    npm run dev          build main process, then Vite + Electron
    npm run start        run the compiled app (after npm run build)
 
- LAN pages while the app runs (enable in Settings -> Network):
+ LAN pages while the app runs (enable in Settings -> Remote control & stage monitor):
    http://<laptop-ip>:5588/          landing page
    http://<laptop-ip>:5588/stage     stage monitor (read-only)
    http://<laptop-ip>:5588/remote    phone remote control
- PIN: random for each installation, shown in Settings -> Network.
+ PIN: random for each installation, shown in Settings -> Remote control & stage monitor.
 
 ---------------------------------------------------------------------
  3. CHECKS BEFORE EVERY RELEASE
@@ -72,9 +72,9 @@
    2. Run it. SmartScreen warning: More info -> Run anyway.
    3. Keep the default folder (%LOCALAPPDATA%\Programs\WorshipCastBGC).
    4. First launch installs Bibles (KJV, RVR), themes, sample content.
-   5. Settings -> Displays: pick the projector display, press F5 for
+   5. Settings -> Projector output: pick the projector display, press F5 for
       full screen. Win+P -> Extend so the projector is a 2nd desktop.
-   Phones are off and not needed. To use one: Settings -> Network,
+   Phones are off and not needed. To use one: Settings -> Remote control & stage monitor,
    enable the LAN server, and allow PRIVATE networks in the firewall.
 
  UPDATE: run the new Setup.exe over the old one. Data is kept,
@@ -114,8 +114,8 @@
  9. TROUBLESHOOTING QUICK LIST
 ---------------------------------------------------------------------
  - Phone cannot connect: same Wi-Fi? LAN server enabled? Firewall
-   allows private networks? Use the IP shown in Settings -> Network.
- - "Port 5588 is already in use": change the port in Settings -> Network.
+   allows private networks? Use the IP shown in Settings -> Remote control & stage monitor.
+ - "Port 5588 is already in use": change the port in Settings -> Remote control & stage monitor.
  - invalid ELF header / NODE_MODULE_VERSION: npm ci
  - Building on Linux/macOS is not supported (needs Windows + NSIS).
  - More: docs\TROUBLESHOOTING.md, docs\INSTALLATION.md

@@ -207,7 +207,7 @@ function listen(server: http.Server, port: number): Promise<void> {
 function describeListenError(error: unknown, port: number): string {
   const code = (error as NodeJS.ErrnoException)?.code;
   if (code === 'EADDRINUSE') {
-    return `Port ${port} is already in use by another program. Choose a different port in Settings → Network.`;
+    return `Port ${port} is already in use by another program. Choose a different port in Settings → Remote control & stage monitor.`;
   }
   if (code === 'EACCES') {
     return `Windows did not allow WorshipCastBGC to open port ${port}. Choose a port above 1024.`;

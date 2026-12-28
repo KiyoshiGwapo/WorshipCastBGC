@@ -15,6 +15,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { api } from '@/services/api';
 import { errorMessage, toast } from '@/stores/app-store';
 import { useSettingsStore } from '@/stores/settings-store';
+import { LogoSetting } from './LogoSetting';
 
 /** Application settings: projector, defaults, LAN server and data locations. */
 export function SettingsPage() {
@@ -170,6 +171,11 @@ export function SettingsPage() {
           </SettingsCard>
 
           <SettingsCard title="Projector output" icon={Monitor}>
+            <LogoSetting
+              fileName={settings.logoPath}
+              onChange={(logoPath) => update({ logoPath })}
+            />
+
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Projector display">
                 <select

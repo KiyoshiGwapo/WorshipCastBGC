@@ -50,6 +50,7 @@ No known vulnerabilities, malicious code or viruses found.
 - Installer 1.1.1, built later the same day, was also scanned with no threats found. SHA-256 `442031BFE01F8B6E2869DCEF4A5D211D91A405E383791014A7F126780354D321`.
 - Installer 1.1.2, the same day: no threats found. SHA-256 `3226672323E59A41D9876B79A88C13F560692C090E49BF724813599D6D3E77B0`.
 - Installer 1.2.0, the same day: no threats found. SHA-256 `C21CB9D2480EA852F41D45A8CF012BBEC26891204B96B11D64B69FA07A7E0F62`.
+- Installer 1.2.1, the same day: Microsoft Defender found no threats. SHA-256 `7F8BEA8174E02D743DCD906FE0E4B286107B7674060B259FB0792B1EF5CD2B0A`.
 - Not done: a penetration test, a scan with other antivirus programs, or running the installer.
 
 ## Known weaknesses (accepted)

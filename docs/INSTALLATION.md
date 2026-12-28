@@ -25,12 +25,12 @@ backups). Delete that folder by hand only when you intend to erase everything.
 - The bundled Bibles (KJV and RVR) are imported (a few seconds), built-in themes are installed, and a handful of
   sample songs, one presentation and one schedule are added so the workspace is not empty.
 - The phone connection is off. A laptop with a projector does not need it. To use a phone as a
-  remote, open **Settings → Network**, enable the LAN server, and note the address
+  remote, open **Settings → Remote control & stage monitor**, enable the LAN server, and note the address
   (`http://192.168.x.x:5588`) and the PIN. Each installation creates its own random PIN; you can change it there.
 
 ### Projector and stage screens
 
-- **Settings → Displays**: choose the output display for the projector and (optionally) the
+- **Settings → Projector output**: choose the output display for the projector and (optionally) the
   stage monitor. Without a second display the projector runs in a window you can drag to the
   TV, then press `F5` to go full screen.
 - On Windows, use **Win+P → Extend** so the projector is a second desktop rather than a mirror.

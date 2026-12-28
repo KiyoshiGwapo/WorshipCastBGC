@@ -8,6 +8,8 @@ npm run typecheck && npm run lint && npm test && npm run test:e2e
 ```
 `npm run test:e2e` needs `npx playwright install chromium` once. To run the app without touching real data, set `WC_DATA_DIR` to an empty folder first.
 
+Temporary files from these commands go in `Temporary Folders/`, which is not in git.
+
 ## Add a screen
 1. Create `src/features/<area>/` with the page and an `index.ts`.
 2. Add the route in `src/app/router.tsx` and the link in `src/components/layout/Sidebar.tsx`.

@@ -33,8 +33,8 @@ export function registerMediaHandlers(context: AppContext): void {
 
   handleIpc(IPC.media.remove, idSchema, (id) => {
     media.remove(id);
-    // The deleted file may be the chosen background.
-    context.services.live.refreshBackground();
+    // The deleted file may be the chosen background or logo.
+    context.services.live.refreshLook();
     context.windows.broadcast(IPC_EVENTS.mediaLibraryChanged, null);
   });
 

@@ -23,8 +23,10 @@ public/remote/            pages for phones and stage screens, plain HTML, CSS an
 public/sample-data/       bundled Bible texts
 tests/unit, integration   Vitest
 tests/e2e                 Playwright tests of the phone and stage pages
-scripts/                  icon, slide backgrounds, Bible conversion, clean
+scripts/                  icon, slide backgrounds, Bible conversion, clean, temp folder
+Temporary Folders/        temporary files while building and developing, not in git
 build/                    installer icons
+artifacts/                screenshots, taken before the 2026-12-28 colours
 docs/                     project docs
 dist/, out/, release/     build results, not in git
 ```
