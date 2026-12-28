@@ -46,6 +46,7 @@ No known vulnerabilities, malicious code or viruses found.
 - Microsoft Defender found no threats in the source folders, the built app or `release/WorshipCastBGC-Setup.exe` (1.1.0, SHA-256 `4E17074E23FBE2D69D9678789BE00008024D1B8022F0558F8EC87A32E125422E`).
 - The packaged app (`release/win-unpacked`) is identical to a fresh build of commit `dfb3682`, and its 113 libraries match the verified packages.
 - Installer 1.1.1, built later the same day, was also scanned with no threats found. SHA-256 `442031BFE01F8B6E2869DCEF4A5D211D91A405E383791014A7F126780354D321`.
+- Installer 1.1.2, the same day: no threats found. SHA-256 `3226672323E59A41D9876B79A88C13F560692C090E49BF724813599D6D3E77B0`.
 - Not done: a penetration test, a scan with other antivirus programs, or running the installer.
 
 ## Known weaknesses (accepted)
