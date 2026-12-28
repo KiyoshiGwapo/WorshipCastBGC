@@ -127,6 +127,7 @@ WebSocket, and refuses cross-origin writes.
 - [Database](docs/DATABASE.md) — schema, migrations, backup/restore.
 - [Module guide](docs/MODULE_GUIDE.md) — what each folder and service owns.
 - [Installation](docs/INSTALLATION.md) — building the Windows installer and deploying it.
+- [Install and update guide (PDF)](docs/INSTALL-AND-UPDATE-GUIDE.pdf) — steps for the client laptop, first install and updates.
 - [Troubleshooting](docs/TROUBLESHOOTING.md) — the problems a church operator actually hits.
 - [Attribution](docs/ATTRIBUTION.md) — third-party libraries and the bundled Bible text.
 

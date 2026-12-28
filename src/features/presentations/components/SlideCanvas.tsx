@@ -32,7 +32,7 @@ export function SlideCanvas({ slide, theme }: SlideCanvasProps) {
 
   return (
     <div className="flex min-w-0 shrink-0 flex-col min-[1400px]:min-h-0 min-[1400px]:flex-1">
-      <div className="flex min-h-0 flex-1 items-center justify-center bg-[#0c0712] p-4">
+      <div className="flex min-h-0 flex-1 items-center justify-center bg-[#060b10] p-4">
         <div className="w-full max-w-4xl overflow-hidden rounded-lg border border-white/[0.06] shadow-panel">
           <div className="aspect-video w-full">
             <SlideStage slide={liveSlide} />

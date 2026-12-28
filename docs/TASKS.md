@@ -1,10 +1,15 @@
 # TASKS
 
 ## Open
+- [ ] Build a new installer. The 1.1.1 installer in `release/` was built before the new colors of 2026-12-28, so it still has the purple look.
 - [ ] Copy a backup to a USB drive. *To do by the user:* Backups, **Copy to USB drive**. The assistant tested the copy with a normal folder, not with a real USB drive.
-- [ ] Install the new version on the church laptop. *To do by the user:* make a backup in the app first, then run `release/WorshipCastBGC-Setup.exe` (version 1.1.0, also on the GitHub releases page) over the old version. Check the songs, turn on the projector and show one song. The assistant tested the finished app with test data and a second screen, but did not run the installer or open the church's real data.
+- [ ] Install the new version on the church laptop. *To do by the user:* make a backup in the app first, then run `release/WorshipCastBGC-Setup.exe` (build it again first, see above; the GitHub releases page still has 1.1.0) over the old version. Check the songs, turn on the projector and show one song. The assistant tested the finished app with test data and a second screen, but did not run the installer or open the church's real data.
+- [ ] PowerPoint import (user request, 2026-12-28). Waiting for the user: is Microsoft PowerPoint installed on the client's laptop, and is the proposed design right?
 
 ## Done
+- [x] 2026-12-28: New interface colors without purple (user request): ocean slate with aqua buttons, in the app, the phone pages, the logo and the PDF guide. A test guards the colors. The assistant looked at the main screens in the built app with temporary data, not on a real projector or phone.
+- [x] 2026-12-28: Built installer 1.1.1 with the new logo and removed the 1.1.0 files from `release/` (user request). The assistant started the packaged app with temporary data: version 1.1.1, songs, Bibles and Go Live worked. The installer itself was not run.
+- [x] 2026-12-28: Install and update guide as a PDF, `docs/INSTALL-AND-UPDATE-GUIDE.pdf`, and a security check of the code, libraries and installer (user request). Results in docs/SECURITY.md.
 - [x] 2026-12-23: New logo of a man kneeling in prayer (user request), in the Windows icon, the installer and the menu.
 - [x] 2026-12-23: Next item button, automatic backups and USB reminder (user request). **Next item** in the Live screen panel continues the service, also after an unplanned song or End slides. The app makes a backup when it closes if something changed and keeps the last five. The Dashboard and Backups page ask for a USB copy after seven days without one.
 - [x] 2026-12-23: Reliability fixes (user request): Esc in a pop-up no longer ends the slides; a restore keeps the replaced data as a backup; the screens stay on while the projector is on; a crashed projector window comes back; a backup with missing media says so; the "Live" badge shows on the right service item; **Go Live** on a song works while something else is on screen; closing the main window closes the app. Tests added. The assistant ran the built app with test data in a temporary folder, on this computer, and crashed the projector window on purpose. Not checked: a real projector going to sleep, and Windows shutting down while the app is open.

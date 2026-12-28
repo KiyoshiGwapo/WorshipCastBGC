@@ -18,7 +18,7 @@ const SIZES = [16, 32, 48, 256];
 const BUILD_DIR = path.join(process.cwd(), 'build');
 const LOGO_SVG = path.join(process.cwd(), 'src', 'assets', 'logo.svg');
 
-const COLORS = { top: '#574170', bottom: '#1f152b', light: '#f5b930', figure: '#23142f' };
+const COLORS = { top: '#1f6478', bottom: '#0f1923', light: '#f7bd3c', figure: '#0a1c26' };
 
 // Everything is measured on a 256 x 256 canvas.
 const TILE = { x: 8, y: 8, size: 240, radius: 52 };

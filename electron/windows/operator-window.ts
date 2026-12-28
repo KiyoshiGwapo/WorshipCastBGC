@@ -12,7 +12,7 @@ export function createOperatorWindow(): BrowserWindow {
     minWidth: 1180,
     minHeight: 720,
     title: 'WorshipCastBGC',
-    backgroundColor: '#170f20',
+    backgroundColor: '#0a1118',
     webPreferences: { spellcheck: false },
   });
 

@@ -1,6 +1,7 @@
 # MEMORY
 
 ## Decisions
+- 2026-12-28: **Third look: ocean slate and aqua, no purple** (user: "dont use purple or violet like that", "modern cool websites colors"; the assistant chose the colors). It replaces plum and gold. The logo keeps its golden light, on an ocean tile. The purple choices for projected slide backgrounds stay, because the operator picks those.
 - 2026-12-23: **Logo: a man praying** (user: "change the logo make it like worship a man like praying"). The assistant drew a kneeling man, a man with raised hands and an outline version, and chose the kneeling one because it says prayer most clearly and still reads at 16 px. It replaces the projector screen with lyric lines.
 - 2026-12-23: **Next item keeps the place in the service** (user request; the assistant chose the details). The place survives unplanned content and End slides. It has no keyboard shortcut, so nobody skips an item by accident. An item that cannot be shown is reported and passed over.
 - 2026-12-23: **Automatic backups use hard links for media** so closing does not wait for gigabytes of files to be copied. This relies on the app never changing a media file in place. If that ever changes, copy the files instead. Backups made by hand and USB copies are real copies.

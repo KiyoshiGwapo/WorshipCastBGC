@@ -11,7 +11,7 @@ export function createStageWindow(): BrowserWindow {
     height: 720,
     minWidth: 640,
     minHeight: 480,
-    backgroundColor: '#170f20',
+    backgroundColor: '#0a1118',
     title: 'WorshipCastBGC — Stage Monitor',
   });
 

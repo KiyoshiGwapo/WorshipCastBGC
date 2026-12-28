@@ -3,23 +3,23 @@
  * No web fonts and no external CSS: every device on the church Wi-Fi must be able to
  * load these pages with the internet disconnected.
  *
- * The tokens below mirror tailwind.config.ts in the desktop app: deep plum with gold actions.
+ * The tokens below mirror tailwind.config.ts in the desktop app: ocean slate with aqua actions.
  */
 
 :root {
-  --bg: #170f20;
-  --bg-soft: #1f152b;
-  --panel: #2a1d3a;
-  --panel-strong: #37274b;
+  --bg: #0a1118;
+  --bg-soft: #0f1923;
+  --panel: #15222e;
+  --panel-strong: #1d2e3c;
   --line: rgba(255, 255, 255, 0.18);
   --line-soft: rgba(255, 255, 255, 0.1);
-  --text: #f9f5fd;
-  --muted: #d2c6e0;
-  --faint: #b5a5c9;
-  --accent: #f5b930;
-  --accent-bright: #fbcb55;
-  --accent-ink: #23142f;
-  --accent-soft: rgba(251, 203, 85, 0.14);
+  --text: #f4fafc;
+  --muted: #c3d3dd;
+  --faint: #9bb0be;
+  --accent: #22d0ea;
+  --accent-bright: #5ce1f5;
+  --accent-ink: #05202a;
+  --accent-soft: rgba(92, 225, 245, 0.14);
   --live: #d92d3c;
   --live-text: #ffb3b9;
   --amber: #f59e0b;
@@ -100,14 +100,14 @@ a {
 }
 
 .status.is-online {
-  border-color: rgba(251, 203, 85, 0.35);
+  border-color: rgba(92, 225, 245, 0.35);
   color: var(--accent-bright);
   background: var(--accent-soft);
 }
 
 .status.is-online::before {
   background: var(--accent-bright);
-  box-shadow: 0 0 8px rgba(251, 203, 85, 0.8);
+  box-shadow: 0 0 8px rgba(92, 225, 245, 0.8);
 }
 
 .status.is-offline {
@@ -130,7 +130,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(23, 15, 32, 0.94);
+  background: rgba(10, 17, 24, 0.94);
   backdrop-filter: blur(6px);
 }
 

@@ -21,7 +21,7 @@ body.stage {
   gap: 1rem;
   padding: 0.75rem 1.25rem;
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(23, 15, 32, 0.92);
+  background: rgba(10, 17, 24, 0.92);
 }
 
 .stage-brand {
@@ -164,12 +164,12 @@ body.stage {
   padding: 1rem 1.25rem;
   border: 1px solid var(--line-soft);
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(55, 39, 75, 0.6), rgba(31, 21, 43, 0.85));
+  background: linear-gradient(180deg, rgba(29, 46, 60, 0.6), rgba(15, 25, 35, 0.85));
 }
 
 .stage-panel-now {
-  border-color: rgba(251, 203, 85, 0.28);
-  background: linear-gradient(180deg, rgba(251, 203, 85, 0.08), rgba(31, 21, 43, 0.9));
+  border-color: rgba(92, 225, 245, 0.28);
+  background: linear-gradient(180deg, rgba(92, 225, 245, 0.08), rgba(15, 25, 35, 0.9));
 }
 
 .stage-panel-head {
@@ -241,7 +241,7 @@ body.stage {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  color: rgba(249, 245, 253, 0.78);
+  color: rgba(244, 250, 252, 0.78);
   font-size: clamp(1rem, 2.1vw, 1.7rem);
   font-weight: 500;
   line-height: 1.35;
@@ -259,7 +259,7 @@ body.stage {
   gap: 1.5rem;
   padding: 0.7rem 1.25rem 0.9rem;
   border-top: 1px solid var(--line-soft);
-  background: rgba(23, 15, 32, 0.92);
+  background: rgba(10, 17, 24, 0.92);
 }
 
 .stage-notes {

@@ -3,8 +3,8 @@ import type { Config } from 'tailwindcss';
 /**
  * Design tokens for WorshipCastBGC.
  *
- * Deep plum surfaces, gold for the next thing to press, and one jewel color per library
- * section (songs, Bible, presentations, media, services), like panes of stained glass.
+ * Deep ocean slate surfaces, bright aqua for the next thing to press, and one color per library
+ * section (songs, Bible, presentations, media, services). No purple (user, 2026-12-28).
  * Volunteers of every age use this in a dim room, so text keeps at least 4.5:1 contrast on
  * every surface. Red means "on air" or destructive, orange means a warning. Colors never
  * carry a meaning alone; there is always a word. Keep colors here, not in components.
@@ -15,47 +15,47 @@ export default {
     extend: {
       colors: {
         surface: {
-          950: '#170f20',
-          900: '#1f152b',
-          850: '#2a1d3a',
-          800: '#37274b',
-          750: '#44315c',
-          700: '#574170',
-          600: '#735a91',
+          950: '#0a1118',
+          900: '#0f1923',
+          850: '#15222e',
+          800: '#1d2e3c',
+          750: '#273c4d',
+          700: '#34505f',
+          600: '#4a6a80',
         },
-        // Dark text for gold and other bright fills.
-        ink: '#23142f',
+        // Dark text for aqua and other bright fills.
+        ink: '#05202a',
         accent: {
-          300: '#ffe19a',
-          400: '#fbcb55',
+          300: '#a5f0fb',
+          400: '#5ce1f5',
           // Always with ink text, never white.
-          500: '#f5b930',
-          600: '#ffcb52',
-          700: '#c78f14',
+          500: '#22d0ea',
+          600: '#4adcf2',
+          700: '#0e94a9',
         },
         // The selected item in a menu or list.
-        iris: {
-          500: '#6b46b0',
+        selected: {
+          500: '#14708c',
         },
-        // One color per section: "pane" is a fill, "icon" is for icons on plum.
+        // One color per section: "pane" is a fill, "icon" is for icons on slate.
         pane: {
-          songs: '#f5b930',
-          bible: '#14746f',
-          slides: '#7644c0',
-          media: '#2860c4',
-          service: '#a83279',
+          songs: '#22d0ea',
+          bible: '#0b7a5c',
+          slides: '#c2492a',
+          media: '#2a62cf',
+          service: '#f2b63c',
         },
         icon: {
-          songs: '#fbcb55',
-          bible: '#5fd6cd',
-          slides: '#c3a5ff',
-          media: '#93bcff',
-          service: '#ff9fd2',
+          songs: '#5ce1f5',
+          bible: '#4fdcae',
+          slides: '#ff9b7d',
+          media: '#8fbcff',
+          service: '#ffc857',
         },
         content: {
-          DEFAULT: '#f9f5fd',
-          muted: '#d2c6e0',
-          faint: '#b5a5c9',
+          DEFAULT: '#f4fafc',
+          muted: '#c3d3dd',
+          faint: '#9bb0be',
         },
         live: {
           300: '#ffb3b9',

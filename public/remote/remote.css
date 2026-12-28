@@ -3,7 +3,7 @@
 body.remote {
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   background:
-    radial-gradient(120% 70% at 50% 0%, rgba(251, 203, 85, 0.1), transparent 60%), var(--bg);
+    radial-gradient(120% 70% at 50% 0%, rgba(92, 225, 245, 0.1), transparent 60%), var(--bg);
 }
 
 button {
@@ -17,7 +17,7 @@ button {
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(23, 15, 32, 0.92);
+  background: rgba(10, 17, 24, 0.92);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -218,13 +218,13 @@ button {
 }
 
 .remote-chip.is-active {
-  border-color: rgba(251, 203, 85, 0.5);
+  border-color: rgba(92, 225, 245, 0.5);
   background: var(--accent-soft);
   color: var(--accent-bright);
 }
 
 .remote-chip.is-accent {
-  border-color: rgba(251, 203, 85, 0.35);
+  border-color: rgba(92, 225, 245, 0.35);
   color: var(--accent-bright);
 }
 
@@ -279,7 +279,7 @@ button {
 }
 
 .remote-slide-item.is-current {
-  border-color: rgba(251, 203, 85, 0.5);
+  border-color: rgba(92, 225, 245, 0.5);
   background: var(--accent-soft);
 }
 
@@ -324,7 +324,7 @@ button {
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(55, 39, 75, 0.96);
+  background: rgba(29, 46, 60, 0.96);
   color: var(--text);
   font-size: 0.8rem;
   text-align: center;

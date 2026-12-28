@@ -45,7 +45,7 @@ export async function loadRendererRoute(window: BrowserWindow, route: string): P
 export function createSecureWindow(options: BrowserWindowConstructorOptions): BrowserWindow {
   const window = new BrowserWindow({
     show: false,
-    backgroundColor: '#170f20',
+    backgroundColor: '#0a1118',
     autoHideMenuBar: true,
     ...options,
     webPreferences: secureWebPreferences(options.webPreferences),

@@ -1,6 +1,6 @@
 # SECURITY — WorshipCastBGC
 
-Last reviewed: 2026-12-23 (code review by the assistant, plus tests against the real LAN server code; the installed app itself was not run). First review: 2026-12-10.
+Last checked: 2026-12-28 (see the result below). Last full review: 2026-12-23 (code review by the assistant, plus tests against the real LAN server code; the installed app itself was not run). First review: 2026-12-10.
 
 ## Model
 - Offline-first desktop app (Electron). No outbound internet calls, no accounts, no cloud.
@@ -38,6 +38,15 @@ Fixed later the same day:
 6. A signed-in device could send a message of up to 100 MB.
 7. A development start loaded any page that answered on port 5173, with access to the app's functions. An installed app was never affected.
 8. Electron 33 was out of support. It is now 45, and `npm audit` reports 0 findings (it was 33).
+
+## Check result (2026-12-28)
+No known vulnerabilities, malicious code or viruses found.
+- `npm audit`: 0 findings. `npm audit signatures`: all 636 packages have valid registry signatures.
+- All tracked code was searched for risky calls, outside addresses, secrets, hidden characters and program files. The files for windows, network, IPC checks and backups were read in full.
+- Microsoft Defender found no threats in the source folders, the built app or `release/WorshipCastBGC-Setup.exe` (1.1.0, SHA-256 `4E17074E23FBE2D69D9678789BE00008024D1B8022F0558F8EC87A32E125422E`).
+- The packaged app (`release/win-unpacked`) is identical to a fresh build of commit `dfb3682`, and its 113 libraries match the verified packages.
+- Installer 1.1.1, built later the same day, was also scanned with no threats found. SHA-256 `442031BFE01F8B6E2869DCEF4A5D211D91A405E383791014A7F126780354D321`.
+- Not done: a penetration test, a scan with other antivirus programs, or running the installer.
 
 ## Known weaknesses (accepted)
 The first three matter only when the phone connection is turned on.

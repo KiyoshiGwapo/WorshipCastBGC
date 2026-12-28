@@ -23,7 +23,7 @@
   }
 
   ::selection {
-    background: rgb(107 70 176 / 0.7);
+    background: rgb(20 112 140 / 0.7);
     color: #fff;
   }
 
@@ -183,7 +183,7 @@
   }
 
   .nav-item-active {
-    @apply bg-iris-500/60 font-semibold text-white hover:bg-iris-500/60;
+    @apply bg-selected-500/60 font-semibold text-white hover:bg-selected-500/60;
   }
 
   /* A big colored tile that starts a task. The fill comes from the pane-* colors. */
@@ -207,7 +207,7 @@
   }
 
   .stat-tile {
-    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-iris-500/50 text-white;
+    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-selected-500/50 text-white;
   }
 }
 

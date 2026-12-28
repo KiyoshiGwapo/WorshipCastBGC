@@ -5,7 +5,7 @@ body.landing {
   justify-content: center;
   padding: 2rem 1rem 3rem;
   background:
-    radial-gradient(90% 60% at 15% 0%, rgba(251, 203, 85, 0.1), transparent 60%),
+    radial-gradient(90% 60% at 15% 0%, rgba(92, 225, 245, 0.1), transparent 60%),
     radial-gradient(70% 50% at 100% 0%, rgba(255, 255, 255, 0.05), transparent 55%), var(--bg);
 }
 
@@ -82,12 +82,12 @@ body.landing {
 
 .landing-card:hover,
 .landing-card:focus-visible {
-  border-color: rgba(251, 203, 85, 0.5);
+  border-color: rgba(92, 225, 245, 0.5);
   transform: translateY(-2px);
 }
 
 .landing-card-accent {
-  border-color: rgba(251, 203, 85, 0.3);
+  border-color: rgba(92, 225, 245, 0.3);
 }
 
 .landing-card-kicker {
