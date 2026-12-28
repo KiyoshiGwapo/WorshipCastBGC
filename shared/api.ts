@@ -107,6 +107,8 @@ export interface WorshipCastApi {
     update(id: number, input: Partial<PresentationInput>): Promise<Presentation>;
     remove(id: number): Promise<void>;
     duplicate(id: number): Promise<Presentation>;
+    /** Asks for a PowerPoint file. Null when the operator cancels. */
+    importPowerPoint(): Promise<Presentation | null>;
   };
   media: {
     list(query?: MediaQuery): Promise<MediaAsset[]>;

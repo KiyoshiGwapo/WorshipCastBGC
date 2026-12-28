@@ -12,6 +12,8 @@ import { ImportExportService } from '../services/import-export-service';
 import { LiveContentService } from '../services/live-content-service';
 import { LiveService } from '../services/live-service';
 import { MediaService } from '../services/media-service';
+import { convertWithPowerPoint } from '../services/powerpoint-converter';
+import { PowerPointImportService } from '../services/powerpoint-import-service';
 import { SettingsService } from '../services/settings-service';
 import { SongService } from '../services/song-service';
 import { ThemeService } from '../services/theme-service';
@@ -105,6 +107,11 @@ async function bootstrap(): Promise<void> {
   const bible = new BibleService(database.bible, settings);
   const media = new MediaService(database.media, paths.mediaDirectory);
   const importExport = new ImportExportService(songs);
+  const powerPoint = new PowerPointImportService({
+    media,
+    presentations: database.presentations,
+    convert: convertWithPowerPoint,
+  });
 
   const live = new LiveService({
     getThemeSettings: () => themes.getDefaultTheme().settings,
@@ -172,7 +179,18 @@ async function bootstrap(): Promise<void> {
     appVersion: app.getVersion(),
     isPackaged: app.isPackaged,
     database,
-    services: { settings, themes, songs, bible, media, importExport, live, liveContent, backup },
+    services: {
+      settings,
+      themes,
+      songs,
+      bible,
+      media,
+      importExport,
+      powerPoint,
+      live,
+      liveContent,
+      backup,
+    },
     displays,
     windows,
     network,

@@ -1,4 +1,4 @@
-import { Copy, PanelsTopLeft, Plus, Radio, Trash2 } from 'lucide-react';
+import { Copy, FileUp, PanelsTopLeft, Plus, Radio, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Presentation } from '@shared/models';
@@ -14,6 +14,7 @@ import { usePresentationStore } from './store/presentation-store';
 export function PresentationsPage() {
   const presentations = usePresentationStore((state) => state.presentations);
   const loading = usePresentationStore((state) => state.listLoading);
+  const importing = usePresentationStore((state) => state.importing);
   const store = usePresentationStore();
   const loadPresentationLive = useLiveStore((state) => state.loadPresentation);
   const navigate = useNavigate();
@@ -34,14 +35,24 @@ export function PresentationsPage() {
         title="Presentations"
         subtitle="Custom slides, sermon notes, announcements and mixed content"
         actions={
-          <Button
-            variant="primary"
-            size="sm"
-            icon={<Plus size={14} />}
-            onClick={() => void create()}
-          >
-            New presentation
-          </Button>
+          <>
+            <Button
+              size="sm"
+              icon={<FileUp size={14} />}
+              disabled={importing}
+              onClick={() => void store.importPowerPoint()}
+            >
+              {importing ? 'Importing slides…' : 'Import PowerPoint'}
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              icon={<Plus size={14} />}
+              onClick={() => void create()}
+            >
+              New presentation
+            </Button>
+          </>
         }
       />
 
@@ -50,7 +61,7 @@ export function PresentationsPage() {
           <EmptyState
             icon={PanelsTopLeft}
             title="No presentations yet"
-            description="Create slides for announcements, sermon points, welcome screens or full service flows."
+            description="Create slides for announcements, sermon points or welcome screens, or import a PowerPoint file."
             action={
               <Button variant="primary" size="sm" onClick={() => void create()}>
                 New presentation

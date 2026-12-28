@@ -14,7 +14,7 @@ Show songs, Bible passages, slides and media on the church projector from one la
 | Dashboard with projector status, "What do you want to show?" tiles and next service | built |
 | Songs with sections, search, import and export | built |
 | Bible: KJV and Reina-Valera 1909 included, others can be imported | built |
-| Presentations | built |
+| Presentations, with PowerPoint import (needs Microsoft PowerPoint on the laptop) | built |
 | Media library (images and videos) | built |
 | Service schedule, with a Next item button | built |
 | Themes for projected slides | built |

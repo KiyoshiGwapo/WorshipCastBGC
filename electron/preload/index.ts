@@ -42,6 +42,7 @@ const CH = {
   presentationsUpdate: 'presentations:update',
   presentationsRemove: 'presentations:remove',
   presentationsDuplicate: 'presentations:duplicate',
+  presentationsImportPowerPoint: 'presentations:import-powerpoint',
 
   mediaList: 'media:list',
   mediaImport: 'media:import',
@@ -184,6 +185,7 @@ const api: WorshipCastApi = {
     update: (id, input) => call(CH.presentationsUpdate, { ...input, id }),
     remove: (id) => call(CH.presentationsRemove, id),
     duplicate: (id) => call(CH.presentationsDuplicate, id),
+    importPowerPoint: () => call(CH.presentationsImportPowerPoint),
   },
   media: {
     list: (query) => call(CH.mediaList, query),

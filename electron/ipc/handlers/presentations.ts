@@ -1,5 +1,7 @@
-import { IPC } from '../../../shared/channels';
+import { IPC, IPC_EVENTS } from '../../../shared/channels';
+import { POWERPOINT_EXTENSIONS } from '../../../shared/constants';
 import type { AppContext } from '../../types/context';
+import { pickFile } from '../../utils/dialogs';
 import { idSchema, presentationCreateSchema, presentationUpdatePayloadSchema } from '../schemas';
 import { handleIpc } from '../validate';
 
@@ -24,4 +26,20 @@ export function registerPresentationHandlers(context: AppContext): void {
   });
 
   handleIpc(IPC.presentations.duplicate, idSchema, (id) => presentations.duplicate(id));
+
+  handleIpc(IPC.presentations.importPowerPoint, null, async () => {
+    const filePath = await pickFile({
+      title: 'Import PowerPoint',
+      filters: [
+        {
+          name: 'PowerPoint files',
+          extensions: POWERPOINT_EXTENSIONS.map((extension) => extension.replace('.', '')),
+        },
+      ],
+    });
+    if (!filePath) return null;
+    const created = await context.services.powerPoint.importFile(filePath);
+    context.windows.broadcast(IPC_EVENTS.mediaLibraryChanged, null);
+    return created;
+  });
 }

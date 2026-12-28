@@ -9,6 +9,7 @@ import type { ImportExportService } from '../services/import-export-service';
 import type { LiveContentService } from '../services/live-content-service';
 import type { LiveService } from '../services/live-service';
 import type { MediaService } from '../services/media-service';
+import type { PowerPointImportService } from '../services/powerpoint-import-service';
 import type { SettingsService } from '../services/settings-service';
 import type { SongService } from '../services/song-service';
 import type { ThemeService } from '../services/theme-service';
@@ -22,6 +23,7 @@ export interface AppServices {
   bible: BibleService;
   media: MediaService;
   importExport: ImportExportService;
+  powerPoint: PowerPointImportService;
   live: LiveService;
   liveContent: LiveContentService;
   backup: BackupService;

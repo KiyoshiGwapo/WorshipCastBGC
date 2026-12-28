@@ -38,6 +38,7 @@ Business rules, no UI and no IPC wiring.
 | `MediaService` | Copying files into the managed folder, naming, missing-file detection, `wcmedia://` URLs |
 | `LiveService` | The projected state (see Architecture) |
 | `LiveContentService` | Turning a song/passage/presentation/media/schedule item into slides and sending it live |
+| `PowerPointImportService` | Turning a PowerPoint file into a presentation of slide pictures; `powerpoint-converter.ts` drives the installed PowerPoint |
 | `SettingsService` | Typed settings with defaults, random PIN per installation, refusal of the retired PIN |
 | `BackupService` | Backups by hand, on closing and to a USB drive; validation, restore, clean-up of old automatic ones |
 | `ImportExportService` | Song JSON export and tolerant import (`parseSongImport`) |

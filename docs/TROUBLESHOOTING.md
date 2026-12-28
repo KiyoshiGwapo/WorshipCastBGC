@@ -99,6 +99,13 @@ The stage page fits lyrics to the panel automatically. If a single very long lin
 overflows, shorten the line or lower `maxLinesPerSlide` for that theme. Rotating the phone or
 resizing the window re-fits the text.
 
+## A PowerPoint file does not import
+
+- Microsoft PowerPoint must be installed on the laptop. Open it once and close any message about signing in or updates.
+- A file with a password cannot be imported. Save a copy without one in PowerPoint.
+- Hidden slides are skipped. Animations and videos inside the slides do not play, because every slide becomes a picture.
+- The slide pictures are in **Media**. Deleting one there removes it from the presentation. Deleting the presentation keeps the pictures.
+
 ## Media is missing in a presentation
 
 The library stores file names, not full paths. If a file was deleted from

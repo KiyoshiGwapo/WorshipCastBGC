@@ -41,6 +41,7 @@ export const IPC = {
     update: 'presentations:update',
     remove: 'presentations:remove',
     duplicate: 'presentations:duplicate',
+    importPowerPoint: 'presentations:import-powerpoint',
   },
   media: {
     list: 'media:list',

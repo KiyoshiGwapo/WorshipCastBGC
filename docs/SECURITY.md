@@ -8,6 +8,8 @@ Last checked: 2026-12-28 (see the result below). Last full review: 2026-12-23 (c
 - All IPC input is validated with Zod (`electron/ipc/validate.ts`, `schemas.ts`). The preload exposes a fixed API only.
 - Media is served through `wcmedia://` and confined to the managed media folder (`isPathInside`).
 
+- One feature starts another program: the PowerPoint import runs Windows PowerShell with a fixed script (`electron/services/powerpoint-converter.ts`). The file path is passed as an environment variable, never as part of the command. Macros are switched off, and PowerPoint opens a read-only copy. As with opening any file, only import files from people you trust.
+
 ## LAN server (stage monitor + remote control)
 - Off by default since 2026-12-23. When it is off, nothing listens on the network.
 - When on, it binds to `0.0.0.0` on port 5588 (changeable). Plain HTTP/WS, no TLS: anyone on the same Wi-Fi can sniff the PIN and token.
@@ -47,6 +49,7 @@ No known vulnerabilities, malicious code or viruses found.
 - The packaged app (`release/win-unpacked`) is identical to a fresh build of commit `dfb3682`, and its 113 libraries match the verified packages.
 - Installer 1.1.1, built later the same day, was also scanned with no threats found. SHA-256 `442031BFE01F8B6E2869DCEF4A5D211D91A405E383791014A7F126780354D321`.
 - Installer 1.1.2, the same day: no threats found. SHA-256 `3226672323E59A41D9876B79A88C13F560692C090E49BF724813599D6D3E77B0`.
+- Installer 1.2.0, the same day: no threats found. SHA-256 `C21CB9D2480EA852F41D45A8CF012BBEC26891204B96B11D64B69FA07A7E0F62`.
 - Not done: a penetration test, a scan with other antivirus programs, or running the installer.
 
 ## Known weaknesses (accepted)

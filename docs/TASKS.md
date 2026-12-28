@@ -2,10 +2,10 @@
 
 ## Open
 - [ ] Copy a backup to a USB drive. *To do by the user:* Backups, **Copy to USB drive**. The assistant tested the copy with a normal folder, not with a real USB drive.
-- [ ] Install the new version on the church laptop. *To do by the user:* make a backup in the app first, then run `release/WorshipCastBGC-Setup.exe` (version 1.1.2; the GitHub releases page still has 1.1.0) over the old version. Check the songs, turn on the projector and show one song. The assistant tested the finished app with test data and a second screen, but did not run the installer or open the church's real data.
-- [ ] PowerPoint import (user request, 2026-12-28). The client's laptop has Microsoft PowerPoint (user, 2026-12-28), so slides come in as exact pictures made by PowerPoint.
+- [ ] Install the new version on the church laptop. *To do by the user:* make a backup in the app first, then run `release/WorshipCastBGC-Setup.exe` (version 1.2.0; the GitHub releases page still has 1.1.0) over the old version. Check the songs, turn on the projector and show one song. The assistant tested the finished app with test data and a second screen, but did not run the installer or open the church's real data.
 
 ## Done
+- [x] 2026-12-28: PowerPoint import (user request), version 1.2.0. **Import PowerPoint** on the Presentations page takes .pptx, .ppt, .ppsx and .pps. Tests added. The assistant imported test files with the real PowerPoint in the built app: widescreen, 4:3, a hidden slide, notes, passwords, a damaged file and a file marked as downloaded. Not checked: the client's own files and a real projector.
 - [x] 2026-12-28: Built installer 1.1.2 with the new colors (user request). The assistant started the packaged app with temporary data and scanned the installer; it did not run the installer.
 - [x] 2026-12-28: New interface colors without purple (user request): ocean slate with aqua buttons, in the app, the phone pages, the logo and the PDF guide. A test guards the colors. The assistant looked at the main screens in the built app with temporary data, not on a real projector or phone.
 - [x] 2026-12-28: Built installer 1.1.1 with the new logo and removed the 1.1.0 files from `release/` (user request). The assistant started the packaged app with temporary data: version 1.1.1, songs, Bibles and Go Live worked. The installer itself was not run.

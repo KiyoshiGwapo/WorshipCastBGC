@@ -10,6 +10,8 @@ const MAX_HISTORY = 60;
 interface PresentationStoreState {
   presentations: Presentation[];
   listLoading: boolean;
+  /** A PowerPoint file is being turned into slides. */
+  importing: boolean;
 
   presentation: Presentation | null;
   slides: Slide[];
@@ -21,6 +23,7 @@ interface PresentationStoreState {
 
   loadList: () => Promise<void>;
   createPresentation: () => Promise<Presentation | null>;
+  importPowerPoint: () => Promise<void>;
   duplicatePresentation: (id: number) => Promise<void>;
   deletePresentation: (id: number) => Promise<void>;
 
@@ -54,6 +57,7 @@ interface PresentationStoreState {
 export const usePresentationStore = create<PresentationStoreState>((set, get) => ({
   presentations: [],
   listLoading: false,
+  importing: false,
 
   presentation: null,
   slides: [],
@@ -89,6 +93,23 @@ export const usePresentationStore = create<PresentationStoreState>((set, get) =>
     } catch (error) {
       toast.error(errorMessage(error, 'The presentation could not be created.'));
       return null;
+    }
+  },
+
+  importPowerPoint: async () => {
+    if (get().importing) return;
+    set({ importing: true });
+    try {
+      const created = await api.presentations.importPowerPoint();
+      if (created) {
+        await get().loadList();
+        const count = created.slides.length;
+        toast.success(`Imported “${created.title}” with ${count} slide${count === 1 ? '' : 's'}.`);
+      }
+    } catch (error) {
+      toast.error(errorMessage(error, 'That PowerPoint file could not be imported.'));
+    } finally {
+      set({ importing: false });
     }
   },
 

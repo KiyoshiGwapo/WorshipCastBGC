@@ -24,6 +24,7 @@ export const LINES_PER_VERSE_WRAP = 6;
 /** Supported media extensions, mapped to the asset type they produce. */
 export const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'] as const;
 export const VIDEO_EXTENSIONS = ['.mp4', '.webm', '.ogv', '.m4v', '.mov'] as const;
+export const POWERPOINT_EXTENSIONS = ['.pptx', '.ppt', '.ppsx', '.pps'] as const;
 
 export const SONG_CATEGORIES = [
   'Worship',

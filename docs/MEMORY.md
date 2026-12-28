@@ -1,6 +1,8 @@
 # MEMORY
 
 ## Decisions
+- 2026-12-28: **PowerPoint slides are imported as pictures made by the installed PowerPoint** (user request; the client's laptop has PowerPoint). A slide in the app holds one text and one picture, so only a picture keeps the original design. The words cannot be edited, and animations and videos do not play. Reading the words out of the file for laptops without PowerPoint was left out, because this client does not need it.
+- 2026-12-28: **Imported slides are always 1920x1080, with black bars for other shapes**, because the projector crops pictures to fill the screen.
 - 2026-12-28: **Third look: ocean slate and aqua, no purple** (user: "dont use purple or violet like that", "modern cool websites colors"; the assistant chose the colors). It replaces plum and gold. The logo keeps its golden light, on an ocean tile. The purple choices for projected slide backgrounds stay, because the operator picks those.
 - 2026-12-23: **Logo: a man praying** (user: "change the logo make it like worship a man like praying"). The assistant drew a kneeling man, a man with raised hands and an outline version, and chose the kneeling one because it says prayer most clearly and still reads at 16 px. It replaces the projector screen with lyric lines.
 - 2026-12-23: **Next item keeps the place in the service** (user request; the assistant chose the details). The place survives unplanned content and End slides. It has no keyboard shortcut, so nobody skips an item by accident. An item that cannot be shown is reported and passed over.
